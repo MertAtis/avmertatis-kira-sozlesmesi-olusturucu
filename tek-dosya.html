@@ -3,9 +3,15 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'none'; img-src 'self' data: blob:; frame-src 'self' blob:; worker-src 'self' blob:;">
     <title>Hukuki Kira Sözleşmesi, Tahliye Taahhüdü & Alındı Makbuzu - Shadcn Edition</title>
+    <meta name="description" content="%100 çevrimdışı, KVKK ve meslek sırrı uyumlu hukuki kira sözleşmesi, tahliye taahhüdü, anahtar teslim tutanağı, alındı makbuzu ve tarayıcı tabanlı PDF araçları.">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Hukuki Kira Sözleşmesi, Tahliye Taahhüdü, Alındı Makbuzu & PDF Araçları">
+    <meta property="og:description" content="%100 çevrimdışı ve tarayıcı tabanlı hukuki belge oluşturucu ile PDF birleştirme, düzenleme, küçültme araçları.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34' fill='%23ffffff'%3E%E2%9A%96%3C/text%3E%3C/svg%3E">
     <!-- Yazı tipi ve ikonlar DEPO İÇİNDEN gelir: sayfa hiçbir dış servise
          istek yapmaz. Bkz. tests/sync-vendor.mjs -->
     <style data-tek-css="vendor/fonts/inter.css">/* cyrillic-ext */
@@ -409,6 +415,13 @@
         .brand-sub {
             font-size: 0.8125rem;
             color: var(--muted-foreground);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px 8px;
+        }
+        @media (max-width: 560px) {
+            .brand-sep { display: none; }
         }
 
         .badge {
@@ -462,7 +475,8 @@
         }
         .tab-row .tab-container { margin-bottom: 0; }
         .tab-container-tools { border-style: dashed; }
-        .tab-row-tools { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px; }
+        .tab-row-tools { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; }
+        .tab-row-tools .tab-container { flex: 1; align-items: center; }
 
         /* Shadcn Segmented Control Tabs (High Contrast & Legible) */
         .tab-container {
@@ -485,8 +499,10 @@
         .tab-btn, .veraset-btn {
             padding: 8px 18px;
             border-radius: calc(var(--radius) - 2px);
+            font-family: inherit;
             font-weight: 600;
             font-size: 0.88rem;
+            line-height: 1.25;
             color: #1e293b;
             background: transparent;
             border: 1px solid transparent;
@@ -539,6 +555,10 @@
             align-items: start;
         }
 
+        .app-grid.is-single-col {
+            grid-template-columns: 1fr;
+        }
+
         @media (max-width: 1024px) {
             .app-grid { grid-template-columns: 1fr; }
         }
@@ -587,6 +607,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 14px;
+            align-items: end;
         }
 
         .form-group {
@@ -639,7 +660,7 @@
         }
 
         #kira-fixtures {
-            min-height: 120px;
+            min-height: 150px;
         }
 
         /* Checkbox Box */
@@ -666,8 +687,13 @@
         .checkbox-card input[type="checkbox"] {
             width: 18px;
             height: 18px;
+            flex-shrink: 0;
             accent-color: var(--primary);
             cursor: pointer;
+        }
+
+        .checkbox-card span i {
+            margin-right: 4px;
         }
 
         .nested-group {
@@ -843,6 +869,10 @@
             border-radius: 4px;
         }
 
+        .mobile-preview-bar {
+            display: none;
+        }
+
         /* MOBILE RESPONSIVE & SPEED ENHANCEMENTS */
         @media (max-width: 768px) {
             body {
@@ -865,6 +895,15 @@
                 gap: 14px;
                 margin-bottom: 16px;
             }
+            .tab-row-tools {
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                gap: 12px;
+            }
+            .tab-row-tools .tab-group {
+                width: 100%;
+            }
             .tab-group-tools { margin-left: 0; }
             .tab-container {
                 display: flex;
@@ -874,7 +913,7 @@
                 gap: 4px;
                 margin-bottom: 16px;
             }
-            .tab-btn {
+            .tab-btn, .veraset-btn {
                 width: 100%;
                 text-align: left;
                 justify-content: flex-start;
@@ -907,8 +946,15 @@
                 flex-direction: column;
                 gap: 10px;
             }
+            .mobile-preview-bar {
+                display: block;
+            }
             .preview-inspector {
                 display: none !important; /* Mobile screen: hide preview for clean, distraction-free filling */
+            }
+            .preview-inspector.is-mobile-open {
+                display: block !important;
+                position: static;
             }
         }
 
@@ -1304,7 +1350,7 @@
             <div>
                 <div class="brand-title">Kira Sözleşmesi, Tahliye Taahhüdü & Alındı Makbuzları</div>
                 <div class="brand-sub">
-                    Av. Mert Atış tarafından tasarlanıp yayına alınmıştır • 
+                    <span>Av. Mert Atış tarafından tasarlanıp yayına alınmıştır</span> <span class="brand-sep" aria-hidden="true">•</span>
                     <a href="https://x.com/baddestwolf_" target="_blank" rel="noopener noreferrer" style="color: var(--brand-link-color); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--brand-link-color); padding-bottom: 1px;">
                         <i class="fa-brands fa-x-twitter"></i> X (@baddestwolf_)
                     </a>
@@ -1330,20 +1376,20 @@
     <div class="tab-row no-print">
         <div class="tab-group" id="tab-group-docs" role="group" aria-labelledby="tab-group-docs-label">
             <div class="tab-group-label" id="tab-group-docs-label">Belge Oluştur</div>
-            <div class="tab-container no-print">
-                <button class="tab-btn active" id="tab-kira" onclick="switchTab('kira')">
+            <div class="tab-container no-print" role="tablist">
+                <button class="tab-btn active" id="tab-kira" role="tab" aria-selected="true" onclick="switchTab('kira')">
                     <i class="fa-solid fa-file-contract"></i> Kira Sözleşmesi
                 </button>
-                <button class="tab-btn" id="tab-tahliye" onclick="switchTab('tahliye')">
+                <button class="tab-btn" id="tab-tahliye" role="tab" aria-selected="false" onclick="switchTab('tahliye')">
                     <i class="fa-solid fa-file-signature"></i> Tahliye Taahhüdü
                 </button>
-                <button class="tab-btn" id="tab-anahtar" onclick="switchTab('anahtar')">
+                <button class="tab-btn" id="tab-anahtar" role="tab" aria-selected="false" onclick="switchTab('anahtar')">
                     <i class="fa-solid fa-key"></i> Anahtar Teslim Tutanağı
                 </button>
-                <button class="tab-btn" id="tab-makbuz-avukat" onclick="switchTab('makbuz-avukat')">
+                <button class="tab-btn" id="tab-makbuz-avukat" role="tab" aria-selected="false" onclick="switchTab('makbuz-avukat')">
                     <i class="fa-solid fa-scale-balanced"></i> Alındı Makbuzu (Avukat)
                 </button>
-                <button class="tab-btn" id="tab-makbuz-emlak" onclick="switchTab('makbuz-emlak')">
+                <button class="tab-btn" id="tab-makbuz-emlak" role="tab" aria-selected="false" onclick="switchTab('makbuz-emlak')">
                     <i class="fa-solid fa-building-user"></i> Alındı Makbuzu (Emlakçı)
                 </button>
             </div>
@@ -1351,8 +1397,8 @@
         <div class="tab-row-tools">
             <div class="tab-group tab-group-tools" id="tab-group-tools" role="group" aria-labelledby="tab-group-tools-label">
                 <div class="tab-group-label" id="tab-group-tools-label">Araçlar</div>
-                <div class="tab-container tab-container-tools no-print">
-                    <button class="tab-btn" id="tab-pdf-araclari" onclick="switchTab('pdf-araclari')">
+                <div class="tab-container tab-container-tools no-print" role="tablist">
+                    <button class="tab-btn" id="tab-pdf-araclari" role="tab" aria-selected="false" onclick="switchTab('pdf-araclari')">
                         <i class="fa-solid fa-wrench"></i> PDF Araçları
                     </button>
                 </div>
@@ -2008,6 +2054,13 @@
                     <button class="btn btn-shadcn-primary" id="pdf-lossy-confirm" type="button">Görsele Çevir ve İndir</button>
                 </div>
             </div>
+        </div>
+
+        <!-- MOBILE PREVIEW TOGGLE -->
+        <div class="mobile-preview-bar no-print" id="mobile-preview-bar">
+            <button type="button" class="btn btn-shadcn-outline" id="mobile-preview-toggle" onclick="toggleMobilePreview()" aria-expanded="false">
+                <i class="fa-solid fa-eye"></i> <span id="mobile-preview-toggle-text">Canlı A4 Belge Önizlemesini Göster</span>
+            </button>
         </div>
 
         <!-- MINIMALIST A4 LIVE PREVIEW INSPECTOR -->
@@ -5651,12 +5704,21 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
     function switchTab(tab) {
         if (tab === 'makbuz') tab = 'makbuz-avukat';
         currentTab = tab;
-        document.getElementById('tab-kira')?.classList.toggle('active', tab === 'kira');
-        document.getElementById('tab-tahliye')?.classList.toggle('active', tab === 'tahliye');
-        document.getElementById('tab-anahtar')?.classList.toggle('active', tab === 'anahtar');
-        document.getElementById('tab-makbuz-avukat')?.classList.toggle('active', tab === 'makbuz-avukat');
-        document.getElementById('tab-makbuz-emlak')?.classList.toggle('active', tab === 'makbuz-emlak');
-        document.getElementById('tab-pdf-araclari')?.classList.toggle('active', tab === 'pdf-araclari');
+        const tabIds = {
+            'kira': 'tab-kira',
+            'tahliye': 'tab-tahliye',
+            'anahtar': 'tab-anahtar',
+            'makbuz-avukat': 'tab-makbuz-avukat',
+            'makbuz-emlak': 'tab-makbuz-emlak',
+            'pdf-araclari': 'tab-pdf-araclari',
+        };
+        for (const [k, id] of Object.entries(tabIds)) {
+            const btn = document.getElementById(id);
+            if (!btn) continue;
+            const active = tab === k;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
 
         document.getElementById('kira-form-block').style.display = tab === 'kira' ? 'block' : 'none';
         document.getElementById('tahliye-form-block').style.display = tab === 'tahliye' ? 'block' : 'none';
@@ -5668,11 +5730,26 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
         const pdfBlock = document.getElementById('pdf-araclari-form-block');
         if (pdfBlock) pdfBlock.style.display = tab === 'pdf-araclari' ? 'block' : 'none';
 
+        const appGrid = document.querySelector('.app-grid');
+        if (appGrid) appGrid.classList.toggle('is-single-col', tab === 'pdf-araclari');
+
+        const mobileBar = document.getElementById('mobile-preview-bar');
+        if (mobileBar) mobileBar.style.display = tab === 'pdf-araclari' ? 'none' : '';
+
         // PDF Araçları sekmesinde belge üretilmez; sağdaki A4 önizleme
         // bir önceki sekmenin içeriğini göstererek yanıltıcıdır. Gizlenir
         // ve form paneli tüm genişliği alır.
         const inspector = document.querySelector('.preview-inspector');
-        if (inspector) inspector.style.display = tab === 'pdf-araclari' ? 'none' : '';
+        if (inspector) {
+            inspector.style.display = tab === 'pdf-araclari' ? 'none' : '';
+            if (tab === 'pdf-araclari') {
+                inspector.classList.remove('is-mobile-open');
+                const toggleBtn = document.getElementById('mobile-preview-toggle');
+                const toggleTxt = document.getElementById('mobile-preview-toggle-text');
+                if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+                if (toggleTxt) toggleTxt.textContent = 'Canlı A4 Belge Önizlemesini Göster';
+            }
+        }
 
         if (tab === 'pdf-araclari') {
             loadPdfLibs().catch(err => {
@@ -5691,6 +5768,20 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
         }
 
         renderPreview();
+    }
+
+    function toggleMobilePreview() {
+        const inspector = document.querySelector('.preview-inspector');
+        const toggleBtn = document.getElementById('mobile-preview-toggle');
+        const toggleTxt = document.getElementById('mobile-preview-toggle-text');
+        if (!inspector) return;
+        const isOpen = inspector.classList.toggle('is-mobile-open');
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (toggleTxt) {
+            toggleTxt.textContent = isOpen
+                ? 'Canlı A4 Belge Önizlemesini Gizle'
+                : 'Canlı A4 Belge Önizlemesini Göster';
+        }
     }
 
     function toggleDepositFields() {
@@ -5839,7 +5930,7 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
             if (tenantName || tenantTc) tenantTxt = `${esc(tenantName)}${tenantTc ? ' – TC: ' + esc(tenantTc) : ''}`;
             if (tenantAddress) tenantTxt += `<br>${esc(tenantAddress)}`;
 
-            let feeTxt = '7.000(YediBin)TL - AYLIK PEŞİN VE BANKADAN-HER AYIN EN GEÇ 1. GÜNÜ';
+            let feeTxt = `……………… (…………………………) TL - ${esc(paymentDay || 'AYLIK PEŞİN VE BANKADAN - HER AYIN EN GEÇ 1. GÜNÜ')}`;
             if (feeAmt || feeTxtVal) {
                 feeTxt = `${esc(feeAmt)}(${esc(feeTxtVal)})TL - ${esc(paymentDay || 'AYLIK PEŞİN VE BANKADAN-HER AYIN EN GEÇ 1. GÜNÜ')}`;
             }
@@ -5901,8 +5992,8 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                         <li style="margin-bottom: 3px;">Kiracı, kira sözleşmesinin sonunda kiralananı teslim aldığı şekilde teslim etmek zorundadır: Aksi takdirde, oluşan hasarların bedelinin kiralayana ödenmesi veya eski hale getirilmesi zorunludur. Kiralananın normal kullanımından dolayı ortaya çıkacak yıpranma ve eksikliklerden dolayı kiracı sorumlu değildir.</li>
                         <li style="margin-bottom: 3px;">Kiracı, kira sözleşmesinin sona ermesi veya satılığa çıkartılması halinde, kiralananın gezilmesine ve incelenmesine izin vermek zorundadır. Kiraya verenin kiracıya göndereceği bildirim ve takiplerde işbu sözleşmede yazılı bulunan adres geçerlidir.</li>
                         <li style="margin-bottom: 3px;">Kiracı, kendisi veya birlikte oturanların sağlığı için ciddi tehlike oluşturmayan kusurlardan dolayı, kiralayanı teslim almaktan kaçınamaz, sözleşmeyi bozamaz ve kiradan indirim talebinde bulunamaz.</li>
-                        <li style="margin-bottom: 3px;">Kiracı, kiralana yaptığı faydalı ve lüks şeylerin bedelini kiralayandan isteyemez.</li>
-                        <li style="margin-bottom: 3px;">Kiralanan alt kiraya verilemez, ortak alınamaz; devir en temlik edilemez ${esc(type)} dışında herhangi bir amaçla kullanılamaz.</li>
+                        <li style="margin-bottom: 3px;">Kiracı, kiralanana yaptığı faydalı ve lüks şeylerin bedelini kiralayandan isteyemez.</li>
+                        <li style="margin-bottom: 3px;">Kiralanan alt kiraya verilemez, ortak alınamaz; devir ve temlik edilemez; ${esc(type)} dışında herhangi bir amaçla kullanılamaz.</li>
                         <li style="margin-bottom: 3px;">Kira bedelleri, kiraya verenin <b>${esc(iban)}</b> hesabına her ayın en geç birinci günü yatırılacaktır.</li>
                         <li style="margin-bottom: 3px;">Kira ücreti her yıl TÜFE oranında arttırılacaktır.</li>
                         <li style="margin-bottom: 3px;">Kiralananın aidat, yakıt , elektrik, su ve genel giderleri kiracı tarafından ödenecektir.</li>
@@ -6051,10 +6142,10 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                 </div>
             `;
         } else if (currentTab === 'makbuz-avukat') {
-            const avName = (document.getElementById('makbuz-av-name')?.value || '').trim() || '……………………………………………………';
+            const avName = (document.getElementById('makbuz-av-name')?.value || '').trim() || '………………………………';
 
-            const muvekkilName = (document.getElementById('makbuz-av-muvekkil-name')?.value || '').trim() || '……………………………………………………';
-            const muvekkilTc = (document.getElementById('makbuz-av-muvekkil-tc')?.value || '').trim() || '……………………………………';
+            const muvekkilName = (document.getElementById('makbuz-av-muvekkil-name')?.value || '').trim() || '………………………………';
+            const muvekkilTc = (document.getElementById('makbuz-av-muvekkil-tc')?.value || '').trim() || '……………………';
             const muvekkilTel = (document.getElementById('makbuz-av-muvekkil-tel')?.value || '').trim();
 
             const tarihRaw = document.getElementById('makbuz-av-tarih')?.value;
@@ -6071,7 +6162,7 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
             if (!yaziyla && !isNaN(tutarNum) && tutarNum > 0) {
                 yaziyla = turkceSayiyiYaziyaCevir(tutarNum);
             }
-            if (!yaziyla) yaziyla = 'Yalnız …………………………………………………… TürkLirası';
+            if (!yaziyla) yaziyla = 'Yalnız ……………………………… Türk Lirası';
 
             const konuTuru = document.querySelector('input[name="makbuz-av-konu-turu"]:checked')?.value || 'ucret';
             const dosyaNo = (document.getElementById('makbuz-av-dosya')?.value || '').trim();
@@ -6094,13 +6185,13 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
 
             function buildAvNushaHtml(nushaBadge) {
                 return `
-                    <div style="border: 1px solid #18181b; border-radius: 6px; padding: 10px 14px; background: #ffffff; color: #000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; height: 121mm; margin: 0 auto;">
+                    <div style="border: 1px solid #18181b; border-radius: 6px; padding: 10px 14px; background: #ffffff; color: #000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; height: 121mm; margin: 0 auto;">
                         <!-- Voucher Header -->
-                        <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5px solid #09090b; padding-bottom: 6px;">
-                            <div>
-                                <div style="font-size: 14px; font-weight: 800; letter-spacing: -0.01em; color: #09090b; text-transform: uppercase;">${esc(avName)}</div>
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; border-bottom: 1.5px solid #09090b; padding-bottom: 6px;">
+                            <div style="min-width: 0;">
+                                <div style="font-size: 14px; font-weight: 800; letter-spacing: -0.01em; color: #09090b; text-transform: uppercase; word-break: break-word; overflow-wrap: anywhere;">${esc(avName)}</div>
                             </div>
-                            <div style="text-align: right;">
+                            <div style="text-align: right; min-width: 0; flex-shrink: 0;">
                                 <div style="font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; color: #09090b; text-transform: uppercase;">AVUKATLIK ALINDI MAKBUZU</div>
                                 <div style="display: inline-block; font-size: 8px; font-weight: 700; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; background: #f4f4f5; color: #18181b; border: 1px solid #cbd5e1; margin-top: 2px;">${nushaBadge}</div>
                                 <div style="font-size: 9px; color: #52525b; margin-top: 2px;"><strong>Tarih:</strong> ${esc(tarihFormatted)}</div>
@@ -6110,48 +6201,48 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                         <!-- Data Grid Table -->
                         <table style="width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 9.5px; table-layout: fixed;">
                             <tr>
-                                <td style="width: 23%; background: #f8fafc; color: #475569; font-weight: 700; border: 1px solid #cbd5e1; padding: 4px 6px;">Müvekkil (Ödeyen)</td>
-                                <td style="width: 37%; border: 1px solid #cbd5e1; padding: 4px 6px; color: #09090b; font-weight: 700;">${esc(muvekkilName)}</td>
-                                <td style="width: 18%; background: #f8fafc; color: #475569; font-weight: 700; border: 1px solid #cbd5e1; padding: 4px 6px;">T.C. Kimlik No</td>
-                                <td style="width: 22%; border: 1px solid #cbd5e1; padding: 4px 6px; color: #09090b;">${esc(muvekkilTc)}</td>
+                                <td style="width: 23%; background: #f8fafc; color: #475569; font-weight: 700; border: 1px solid #cbd5e1; padding: 4px 6px; word-break: break-word; overflow-wrap: anywhere;">Müvekkil (Ödeyen)</td>
+                                <td style="width: 37%; border: 1px solid #cbd5e1; padding: 4px 6px; color: #09090b; font-weight: 700; word-break: break-word; overflow-wrap: anywhere;">${esc(muvekkilName)}</td>
+                                <td style="width: 18%; background: #f8fafc; color: #475569; font-weight: 700; border: 1px solid #cbd5e1; padding: 4px 6px; word-break: break-word; overflow-wrap: anywhere;">T.C. Kimlik No</td>
+                                <td style="width: 22%; border: 1px solid #cbd5e1; padding: 4px 6px; color: #09090b; word-break: break-word; overflow-wrap: anywhere;">${esc(muvekkilTc)}</td>
                             </tr>
                             <tr>
-                                <td style="background: #f8fafc; color: #475569; font-weight: 700; border: 1px solid #cbd5e1; padding: 4px 6px;">Tahsilat Konusu / İş</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 4px 6px; color: #09090b; font-weight: 600;">${esc(konuTam)}</td>
-                                <td style="background: #f8fafc; color: #475569; font-weight: 700; border: 1px solid #cbd5e1; padding: 4px 6px;">Ödeme Şekli</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 4px 6px; color: #09090b;">${esc(odemeSekli)}</td>
+                                <td style="background: #f8fafc; color: #475569; font-weight: 700; border: 1px solid #cbd5e1; padding: 4px 6px; word-break: break-word; overflow-wrap: anywhere;">Tahsilat Konusu / İş</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 4px 6px; color: #09090b; font-weight: 600; word-break: break-word; overflow-wrap: anywhere;">${esc(konuTam)}</td>
+                                <td style="background: #f8fafc; color: #475569; font-weight: 700; border: 1px solid #cbd5e1; padding: 4px 6px; word-break: break-word; overflow-wrap: anywhere;">Ödeme Şekli</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 4px 6px; color: #09090b; word-break: break-word; overflow-wrap: anywhere;">${esc(odemeSekli)}</td>
                             </tr>
                         </table>
 
                         <!-- Amount Box -->
-                        <div style="border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 4px; padding: 6px 10px; display: flex; align-items: baseline; justify-content: space-between; margin-top: 6px;">
-                            <div>
+                        <div style="border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 4px; padding: 6px 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 6px;">
+                            <div style="min-width: 0; word-break: break-word; overflow-wrap: anywhere;">
                                 <span style="font-size: 9px; font-weight: 700; text-transform: uppercase; color: #475569; letter-spacing: 0.04em;">Tahsil Edilen Tutar:</span>
                                 <span style="font-size: 9.5px; color: #1e293b; font-style: italic; margin-left: 6px;">( ${esc(yaziyla)} )</span>
                             </div>
-                            <div style="font-size: 14px; font-weight: 800; color: #09090b; letter-spacing: -0.01em;">${tutarFormatli}</div>
+                            <div style="font-size: 14px; font-weight: 800; color: #09090b; letter-spacing: -0.01em; flex-shrink: 0;">${tutarFormatli}</div>
                         </div>
 
                         <!-- Description Box -->
-                        <div style="font-size: 9.5px; color: #1e293b; line-height: 1.4; padding: 4px 2px; margin-top: 4px; border-bottom: ${hasNot && notText ? '1px dashed #cbd5e1' : 'none'};">
+                        <div style="font-size: 9.5px; color: #1e293b; line-height: 1.4; padding: 4px 2px; margin-top: 4px; border-bottom: ${hasNot && notText ? '1px dashed #cbd5e1' : 'none'}; word-break: break-word; overflow-wrap: anywhere;">
                             <strong style="color: #09090b;">Açıklama:</strong> ${esc(aciklama)}
                         </div>
 
                         ${(hasNot && notText) ? `
-                        <div style="font-size: 8.5px; color: #475569; line-height: 1.35; padding: 2px 2px;">
+                        <div style="font-size: 8.5px; color: #475569; line-height: 1.35; padding: 2px 2px; word-break: break-word; overflow-wrap: anywhere;">
                             <strong style="color: #09090b;">Yasal Şerh (Av. K. m. 173):</strong> ${esc(notText)}
                         </div>` : ''}
 
                         <!-- Signatures -->
-                        <div style="display: flex; justify-content: space-between; margin-top: 6px; padding-top: 4px;">
-                            <div style="width: 45%; text-align: center;">
+                        <div style="display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; padding-top: 4px;">
+                            <div style="width: 45%; min-width: 0; text-align: center;">
                                 <div style="font-size: 9px; font-weight: 700; text-transform: uppercase; color: #475569;">MÜVEKKİL (ÖDEYEN)</div>
-                                <div style="font-size: 9.5px; font-weight: 700; color: #09090b; margin-top: 2px;">${esc(muvekkilName)}</div>
+                                <div style="font-size: 9.5px; font-weight: 700; color: #09090b; margin-top: 2px; word-break: break-word; overflow-wrap: anywhere;">${esc(muvekkilName)}</div>
                                 <div style="border-top: 1px solid #94a3b8; width: 100px; margin: 16px auto 0; padding-top: 2px; font-size: 8px; color: #64748b;">İmza</div>
                             </div>
-                            <div style="width: 45%; text-align: center;">
+                            <div style="width: 45%; min-width: 0; text-align: center;">
                                 <div style="font-size: 9px; font-weight: 700; text-transform: uppercase; color: #475569;">TAHSİL EDEN AVUKAT</div>
-                                <div style="font-size: 9.5px; font-weight: 700; color: #09090b; margin-top: 2px;">${esc(avName)}</div>
+                                <div style="font-size: 9.5px; font-weight: 700; color: #09090b; margin-top: 2px; word-break: break-word; overflow-wrap: anywhere;">${esc(avName)}</div>
                                 <div style="border-top: 1px solid #94a3b8; width: 100px; margin: 16px auto 0; padding-top: 2px; font-size: 8px; color: #64748b;">İmza / Kaşe</div>
                             </div>
                         </div>
@@ -6179,11 +6270,11 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                 </div>
             `;
         } else if (currentTab === 'makbuz-emlak') {
-            const emlakName = (document.getElementById('makbuz-emlak-name')?.value || '').trim() || '……………………………………………………';
+            const emlakName = (document.getElementById('makbuz-emlak-name')?.value || '').trim() || '………………………………';
             const emlakYetki = (document.getElementById('makbuz-emlak-yetki')?.value || '').trim();
             const emlakIletisim = (document.getElementById('makbuz-emlak-iletisim')?.value || '').trim();
 
-            const musteriName = (document.getElementById('makbuz-emlak-musteri-name')?.value || '').trim() || '……………………………………………………';
+            const musteriName = (document.getElementById('makbuz-emlak-musteri-name')?.value || '').trim() || '………………………………';
             const musteriTc = (document.getElementById('makbuz-emlak-musteri-tc')?.value || '').trim();
 
             const tarihRaw = document.getElementById('makbuz-emlak-tarih')?.value;
@@ -6200,7 +6291,7 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
             if (!yaziyla && !isNaN(tutarNum) && tutarNum > 0) {
                 yaziyla = turkceSayiyiYaziyaCevir(tutarNum);
             }
-            if (!yaziyla) yaziyla = 'Yalnız …………………………………………………… TürkLirası';
+            if (!yaziyla) yaziyla = 'Yalnız ……………………………… Türk Lirası';
 
             const tasinmaz = (document.getElementById('makbuz-emlak-tasinmaz')?.value || '').trim();
             const aciklama = (document.getElementById('makbuz-emlak-aciklama')?.value || '').trim() || 'Hizmet Ücreti olarak tahsil edilmiştir.';
@@ -6209,17 +6300,17 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                 const subMeta = [];
                 if (emlakYetki) subMeta.push(esc(emlakYetki));
                 if (emlakIletisim) subMeta.push(esc(emlakIletisim));
-                const subMetaHtml = subMeta.length ? `<div style="font-size: 8.5px; color: #52525b; margin-top: 1px;">${subMeta.join(' • ')}</div>` : '';
+                const subMetaHtml = subMeta.length ? `<div style="font-size: 8.5px; color: #52525b; margin-top: 1px; word-break: break-word; overflow-wrap: anywhere;">${subMeta.join(' • ')}</div>` : '';
 
                 return `
-                    <div style="border: 1px solid #18181b; border-radius: 6px; padding: 10px 14px; background: #ffffff; color: #000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; height: 121mm; margin: 0 auto;">
+                    <div style="border: 1px solid #18181b; border-radius: 6px; padding: 10px 14px; background: #ffffff; color: #000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; height: 121mm; margin: 0 auto;">
                         <!-- Voucher Header -->
-                        <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5px solid #09090b; padding-bottom: 6px;">
-                            <div>
-                                <div style="font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; color: #09090b; text-transform: uppercase;">${esc(emlakName)}</div>
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; border-bottom: 1.5px solid #09090b; padding-bottom: 6px;">
+                            <div style="min-width: 0;">
+                                <div style="font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; color: #09090b; text-transform: uppercase; word-break: break-word; overflow-wrap: anywhere;">${esc(emlakName)}</div>
                                 ${subMetaHtml}
                             </div>
-                            <div style="text-align: right;">
+                            <div style="text-align: right; min-width: 0; flex-shrink: 0;">
                                 <div style="font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; color: #09090b; text-transform: uppercase;">EMLAK HİZMET BEDELİ MAKBUZU</div>
                                 <div style="display: inline-block; font-size: 8px; font-weight: 700; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; background: #f4f4f5; color: #18181b; border: 1px solid #cbd5e1; margin-top: 2px;">${nushaBadge}</div>
                                 <div style="font-size: 9px; color: #52525b; margin-top: 2px;"><strong>Tarih:</strong> ${esc(tarihFormatted)}</div>
@@ -6229,43 +6320,43 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                         <!-- Data Grid Table -->
                         <table style="width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 9.5px; table-layout: fixed;">
                             <tr>
-                                <td style="width: 23%; background: #f8fafc; color: #475569; font-weight: 700; border: 1px solid #cbd5e1; padding: 4px 6px;">Teslim Eden (Müşteri)</td>
-                                <td style="width: 37%; border: 1px solid #cbd5e1; padding: 4px 6px; color: #09090b; font-weight: 700;">${esc(musteriName)}</td>
-                                <td style="width: 18%; background: #f8fafc; color: #475569; font-weight: 700; border: 1px solid #cbd5e1; padding: 4px 6px;">T.C. / Telefon</td>
-                                <td style="width: 22%; border: 1px solid #cbd5e1; padding: 4px 6px; color: #09090b;">${esc(musteriTc || '—')}</td>
+                                <td style="width: 23%; background: #f8fafc; color: #475569; font-weight: 700; border: 1px solid #cbd5e1; padding: 4px 6px; word-break: break-word; overflow-wrap: anywhere;">Teslim Eden (Müşteri)</td>
+                                <td style="width: 37%; border: 1px solid #cbd5e1; padding: 4px 6px; color: #09090b; font-weight: 700; word-break: break-word; overflow-wrap: anywhere;">${esc(musteriName)}</td>
+                                <td style="width: 18%; background: #f8fafc; color: #475569; font-weight: 700; border: 1px solid #cbd5e1; padding: 4px 6px; word-break: break-word; overflow-wrap: anywhere;">T.C. / Telefon</td>
+                                <td style="width: 22%; border: 1px solid #cbd5e1; padding: 4px 6px; color: #09090b; word-break: break-word; overflow-wrap: anywhere;">${esc(musteriTc || '—')}</td>
                             </tr>
                             <tr>
-                                <td style="background: #f8fafc; color: #475569; font-weight: 700; border: 1px solid #cbd5e1; padding: 4px 6px;">Taşınmaz / İş</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 4px 6px; color: #09090b; font-weight: 600;">${esc(tasinmaz || 'Gayrimenkul Aracılık Hizmeti')}</td>
-                                <td style="background: #f8fafc; color: #475569; font-weight: 700; border: 1px solid #cbd5e1; padding: 4px 6px;">Ödeme Şekli</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 4px 6px; color: #09090b;">${esc(odemeSekli)}</td>
+                                <td style="background: #f8fafc; color: #475569; font-weight: 700; border: 1px solid #cbd5e1; padding: 4px 6px; word-break: break-word; overflow-wrap: anywhere;">Taşınmaz / İş</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 4px 6px; color: #09090b; font-weight: 600; word-break: break-word; overflow-wrap: anywhere;">${esc(tasinmaz || 'Gayrimenkul Aracılık Hizmeti')}</td>
+                                <td style="background: #f8fafc; color: #475569; font-weight: 700; border: 1px solid #cbd5e1; padding: 4px 6px; word-break: break-word; overflow-wrap: anywhere;">Ödeme Şekli</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 4px 6px; color: #09090b; word-break: break-word; overflow-wrap: anywhere;">${esc(odemeSekli)}</td>
                             </tr>
                         </table>
 
                         <!-- Amount Box -->
-                        <div style="border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 4px; padding: 6px 10px; display: flex; align-items: baseline; justify-content: space-between; margin-top: 6px;">
-                            <div>
+                        <div style="border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 4px; padding: 6px 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 6px;">
+                            <div style="min-width: 0; word-break: break-word; overflow-wrap: anywhere;">
                                 <span style="font-size: 9px; font-weight: 700; text-transform: uppercase; color: #475569; letter-spacing: 0.04em;">Tahsil Edilen Hizmet Bedeli:</span>
                                 <span style="font-size: 9.5px; color: #1e293b; font-style: italic; margin-left: 6px;">( ${esc(yaziyla)} )</span>
                             </div>
-                            <div style="font-size: 14px; font-weight: 800; color: #09090b; letter-spacing: -0.01em;">${tutarFormatli}</div>
+                            <div style="font-size: 14px; font-weight: 800; color: #09090b; letter-spacing: -0.01em; flex-shrink: 0;">${tutarFormatli}</div>
                         </div>
 
                         <!-- Description Box -->
-                        <div style="font-size: 9.5px; color: #1e293b; line-height: 1.4; padding: 6px 4px; margin-top: 6px; background: #fdfdfd; border-radius: 4px;">
+                        <div style="font-size: 9.5px; color: #1e293b; line-height: 1.4; padding: 6px 4px; margin-top: 6px; background: #fdfdfd; border-radius: 4px; word-break: break-word; overflow-wrap: anywhere;">
                             <strong style="color: #09090b;">Açıklama:</strong> ${esc(aciklama)}
                         </div>
 
                         <!-- Signatures -->
-                        <div style="display: flex; justify-content: space-between; margin-top: 8px; padding-top: 6px;">
-                            <div style="width: 45%; text-align: center;">
+                        <div style="display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 6px;">
+                            <div style="width: 45%; min-width: 0; text-align: center;">
                                 <div style="font-size: 9px; font-weight: 700; text-transform: uppercase; color: #475569;">MÜŞTERİ (ÖDEYEN)</div>
-                                <div style="font-size: 9.5px; font-weight: 700; color: #09090b; margin-top: 2px;">${esc(musteriName)}</div>
+                                <div style="font-size: 9.5px; font-weight: 700; color: #09090b; margin-top: 2px; word-break: break-word; overflow-wrap: anywhere;">${esc(musteriName)}</div>
                                 <div style="border-top: 1px solid #94a3b8; width: 100px; margin: 16px auto 0; padding-top: 2px; font-size: 8px; color: #64748b;">İmza</div>
                             </div>
-                            <div style="width: 45%; text-align: center;">
+                            <div style="width: 45%; min-width: 0; text-align: center;">
                                 <div style="font-size: 9px; font-weight: 700; text-transform: uppercase; color: #475569;">EMLAK DANIŞMANI / İŞLETME</div>
-                                <div style="font-size: 9.5px; font-weight: 700; color: #09090b; margin-top: 2px;">${esc(emlakName)}</div>
+                                <div style="font-size: 9.5px; font-weight: 700; color: #09090b; margin-top: 2px; word-break: break-word; overflow-wrap: anywhere;">${esc(emlakName)}</div>
                                 <div style="border-top: 1px solid #94a3b8; width: 100px; margin: 16px auto 0; padding-top: 2px; font-size: 8px; color: #64748b;">İmza / Kaşe</div>
                             </div>
                         </div>

@@ -6405,7 +6405,8 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                class="${interactive ? 'kaza-kroki-drag' : ''}"
                data-kroki-item="arac${key}"
                style="${interactive ? 'cursor: grab;' : ''}">
-                ${isSelected ? `<rect x="-32" y="-19" width="64" height="38" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 2"/>` : ''}
+                ${interactive ? '<rect x="-34" y="-22" width="68" height="44" fill="transparent"/>' : ''}
+                ${isSelected ? `<rect class="kaza-secim-cerceve" x="-32" y="-19" width="64" height="38" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 2"/>` : ''}
                 <rect x="-26" y="-13" width="52" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="1.8"/>
                 <rect x="6" y="-10" width="12" height="20" rx="2" fill="#e5e7eb" stroke="#000" stroke-width="1"/>
                 <line x1="26" y1="0" x2="46" y2="0" stroke="#000" stroke-width="1.8" marker-end="url(#kroki-yon-ok)"/>
@@ -6429,6 +6430,7 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
             <g transform="translate(${k.carpisma.x}, ${k.carpisma.y})"
                class="${interactive ? 'kaza-kroki-drag' : ''}" data-kroki-item="carpisma"
                style="${interactive ? 'cursor: grab;' : ''}">
+                ${interactive ? '<circle cx="0" cy="0" r="20" fill="transparent"/>' : ''}
                 <circle cx="0" cy="0" r="10" fill="#fff" fill-opacity="0.85" stroke="#000" stroke-width="1.2"/>
                 <path d="M-5,-5 L5,5 M5,-5 L-5,5" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
             </g>
@@ -6438,6 +6440,7 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
             <g transform="translate(${k.isik.x}, ${k.isik.y})"
                class="${interactive ? 'kaza-kroki-drag' : ''}" data-kroki-item="isik"
                style="${interactive ? 'cursor: grab;' : ''}">
+                ${interactive ? '<circle cx="0" cy="0" r="20" fill="transparent"/>' : ''}
                 <rect x="-7" y="-15" width="14" height="30" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
                 <circle cx="0" cy="-8" r="3" fill="#000"/>
                 <circle cx="0" cy="0" r="3" fill="#9ca3af" stroke="#000" stroke-width="0.8"/>
@@ -6449,6 +6452,7 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
             <g transform="translate(${k.durLevha.x}, ${k.durLevha.y})"
                class="${interactive ? 'kaza-kroki-drag' : ''}" data-kroki-item="durLevha"
                style="${interactive ? 'cursor: grab;' : ''}">
+                ${interactive ? '<circle cx="0" cy="0" r="20" fill="transparent"/>' : ''}
                 <polygon points="-8,-13 8,-13 13,-8 13,8 8,13 -8,13 -13,8 -13,-8" fill="#fff" stroke="#000" stroke-width="1.6"/>
                 <text x="0" y="3.5" text-anchor="middle" font-size="8" font-weight="800" fill="#000">DUR</text>
             </g>
@@ -6996,22 +7000,41 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
 
         function svgPoint(svg, clientX, clientY) {
             const rect = svg.getBoundingClientRect();
+            if (!rect.width || !rect.height) return null;
             const x = Math.max(8, Math.min(392, ((clientX - rect.left) / rect.width) * 400));
             const y = Math.max(8, Math.min(232, ((clientY - rect.top) / rect.height) * 240));
             return { x, y };
+        }
+
+        function updateItemTransform(itemEl, itemKey, targetObj) {
+            if (!itemEl || !targetObj) return;
+            if (itemKey === 'aracA' || itemKey === 'aracB') {
+                itemEl.setAttribute('transform', `translate(${targetObj.x}, ${targetObj.y}) rotate(${targetObj.angle})`);
+            } else {
+                itemEl.setAttribute('transform', `translate(${targetObj.x}, ${targetObj.y})`);
+            }
         }
 
         container.addEventListener('pointerdown', (e) => {
             const svg = e.target.closest('#kaza-kroki-editor-svg');
             if (!svg) return;
             const pt = svgPoint(svg, e.clientX, e.clientY);
+            if (!pt) return;
 
             if (krokiArac === 'ciz') {
                 e.preventDefault();
                 svg.setPointerCapture?.(e.pointerId);
                 const stroke = [pt];
                 state.kroki.cizgiler.push(stroke);
-                dragState = { mode: 'ciz', stroke, svg };
+                const pathEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                pathEl.setAttribute('fill', 'none');
+                pathEl.setAttribute('stroke', '#000');
+                pathEl.setAttribute('stroke-width', '1.8');
+                pathEl.setAttribute('stroke-linecap', 'round');
+                pathEl.setAttribute('stroke-linejoin', 'round');
+                pathEl.setAttribute('d', `M${pt.x.toFixed(1)},${pt.y.toFixed(1)}`);
+                svg.appendChild(pathEl);
+                dragState = { mode: 'ciz', stroke, pathEl, svg };
                 return;
             }
 
@@ -7031,25 +7054,25 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                 container.querySelectorAll('[data-kroki-sec]').forEach((b) => {
                     b.classList.toggle('is-selected', b.getAttribute('data-kroki-sec') === krokiSecili);
                 });
-                dragState = { mode: 'drag', targetObj, offsetX: targetObj.x - pt.x, offsetY: targetObj.y - pt.y, svg };
+                dragState = { mode: 'drag', item, itemEl, targetObj, offsetX: targetObj.x - pt.x, offsetY: targetObj.y - pt.y, svg };
             }
         });
 
         container.addEventListener('pointermove', (e) => {
             if (!dragState) return;
             const pt = svgPoint(dragState.svg, e.clientX, e.clientY);
+            if (!pt) return;
             if (dragState.mode === 'ciz') {
                 const last = dragState.stroke[dragState.stroke.length - 1];
                 if (Math.hypot(pt.x - last.x, pt.y - last.y) >= 2.5) {
                     dragState.stroke.push(pt);
-                    const wrap = document.getElementById('kaza-kroki-wrap');
-                    if (wrap) wrap.innerHTML = renderKrokiSvg(true);
+                    const d = dragState.stroke.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+                    dragState.pathEl.setAttribute('d', d);
                 }
             } else if (dragState.mode === 'drag') {
                 dragState.targetObj.x = Math.round(Math.max(15, Math.min(385, pt.x + dragState.offsetX)));
                 dragState.targetObj.y = Math.round(Math.max(15, Math.min(225, pt.y + dragState.offsetY)));
-                const wrap = document.getElementById('kaza-kroki-wrap');
-                if (wrap) wrap.innerHTML = renderKrokiSvg(true);
+                updateItemTransform(dragState.itemEl, dragState.item, dragState.targetObj);
             }
         });
 

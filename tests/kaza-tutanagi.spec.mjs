@@ -121,6 +121,22 @@ test.describe('Kaza Tutanağı Oluşturucu', () => {
         await page.locator('#kaza-kroki-dur').check();
         await expect(page.locator('#printable-area .sbm-kroki-print text')).toContainText(['DUR']);
 
+        // Gerçek fare sürüklemesi ile Araç A ve DUR Levhası konumlarını değiştir
+        for (const selector of ['[data-kroki-item="aracA"]', '[data-kroki-item="durLevha"]']) {
+            const item = page.locator(`#kaza-kroki-editor-svg ${selector}`);
+            const beforeTransform = await item.getAttribute('transform');
+            const box = await item.boundingBox();
+            await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+            await page.mouse.down();
+            await page.mouse.move(box.x + box.width / 2 + 40, box.y + box.height / 2 - 25, { steps: 6 });
+            await page.mouse.up();
+
+            const afterTransform = await item.getAttribute('transform');
+            expect(afterTransform).not.toContain('NaN');
+            expect(afterTransform).not.toBe(beforeTransform);
+            await expect(page.locator(`#printable-area .sbm-kroki-print ${selector}`)).toHaveAttribute('transform', afterTransform);
+        }
+
         // İlk darbe şemasında Arka noktasına tıkla
         await page.locator('#kaza-darbe-wrap-A .kaza-darbe-hit[data-darbe="arka"]').click();
         await expect(page.locator('#kaza-darbe-ozet-A')).toContainText('Arka');

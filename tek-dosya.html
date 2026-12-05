@@ -1511,10 +1511,48 @@
 
         @media print {
             .paper-minimal.is-kaza-sheet {
-                padding: 6mm 8mm !important;
-                font-size: 9px !important;
+                width: 210mm !important;
+                min-height: 283mm !important;
+                padding: 7mm 8mm !important;
+                margin: 0 auto !important;
+                font-size: 9.5px !important;
+                box-sizing: border-box !important;
             }
-            .sbm-kroki-print .kaza-kroki-svg { max-height: 120px !important; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet {
+                display: flex;
+                flex-direction: column;
+                min-height: 280mm;
+                justify-content: space-between;
+                gap: 4px;
+            }
+            .paper-minimal.is-kaza-sheet .sbm-header { padding: 6px 10px; margin-bottom: 0; }
+            .paper-minimal.is-kaza-sheet .sbm-title { font-size: 16px; }
+            .paper-minimal.is-kaza-sheet .sbm-dikkat { font-size: 8.8px; line-height: 1.3; margin-top: 3px; }
+            .paper-minimal.is-kaza-sheet .sbm-top-grid,
+            .paper-minimal.is-kaza-sheet .sbm-main-grid,
+            .paper-minimal.is-kaza-sheet .sbm-lower-grid { margin-bottom: 0; }
+            .paper-minimal.is-kaza-sheet .sbm-box-head { font-size: 9px; padding: 3px 6px; margin: -4px -6px 4px -6px; }
+            .paper-minimal.is-kaza-sheet .sbm-side-title { font-size: 10.5px; padding: 3px 5px; margin: -4px -6px 5px -6px; }
+            .paper-minimal.is-kaza-sheet .sbm-top-grid td,
+            .paper-minimal.is-kaza-sheet .sbm-main-grid > tbody > tr > td,
+            .paper-minimal.is-kaza-sheet .sbm-lower-grid td,
+            .paper-minimal.is-kaza-sheet .sbm-bottom-grid td { padding: 4px 6px; }
+            .paper-minimal.is-kaza-sheet .sbm-box { padding: 4px 6px; margin-bottom: 5px; }
+            .paper-minimal.is-kaza-sheet .sbm-box:last-child { margin-bottom: 0; }
+            .paper-minimal.is-kaza-sheet .sbm-row,
+            .paper-minimal.is-kaza-sheet .sbm-val { font-size: 9.2px; line-height: 1.42; margin-bottom: 2.5px; }
+            .paper-minimal.is-kaza-sheet .sbm-ihlal-table th,
+            .paper-minimal.is-kaza-sheet .sbm-ihlal-table td { font-size: 8.6px; padding: 3px 4px; line-height: 1.24; }
+            .paper-minimal.is-kaza-sheet .sbm-ihlal-table .sbm-x { font-size: 10.5px; }
+            .paper-minimal.is-kaza-sheet .sbm-hiz-satir { font-size: 8.8px; padding-top: 4px; margin-top: 5px; }
+            .paper-minimal.is-kaza-sheet .sbm-darbe-print .kaza-darbe-svg { width: 104px !important; height: 138px !important; }
+            .paper-minimal.is-kaza-sheet .sbm-darbe-text { font-size: 8.4px; margin-top: 3px; }
+            .paper-minimal.is-kaza-sheet .sbm-kroki-print .kaza-kroki-svg { max-height: 185px !important; width: 100% !important; }
+            .paper-minimal.is-kaza-sheet .sbm-gorus-print { min-height: 70px; font-size: 9px; line-height: 1.38; }
+            .paper-minimal.is-kaza-sheet .sbm-imza-print { min-height: 64px; }
+            .paper-minimal.is-kaza-sheet .sbm-imza-isim { font-size: 9px; }
+            .paper-minimal.is-kaza-sheet .sbm-imza-bos { font-size: 8.5px; margin-top: 32px; }
+            .paper-minimal.is-kaza-sheet .sbm-imza-img { max-height: 44px; }
         }
     </style>
 </head>
@@ -7692,7 +7730,7 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                             <div class="sbm-darbe-text">${s.A.darbeler.length ? esc(darbeOzetMetni('A')) : 'Ok (→) ile gösteriniz'}</div>
                         </td>
                         <td style="width: 58%; vertical-align: top;">
-                            <div class="sbm-box-head">10. Çarpışma Yerinin ve Anının Taslağı (Kroki — Cadde/Sokak, Yönler, Araç A ve B)</div>
+                            <div class="sbm-box-head">10. Çarpışma Yerinin ve Anının Taslağı (Kroki)</div>
                             <div class="sbm-kroki-print">${isBos ? renderBosKrokiSvg() : renderKrokiSvg(false)}</div>
                         </td>
                         <td style="width: 21%; vertical-align: top;">

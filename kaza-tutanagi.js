@@ -1833,7 +1833,7 @@
                             <div class="sbm-darbe-text">${s.A.darbeler.length ? esc(darbeOzetMetni('A')) : 'Ok (→) ile gösteriniz'}</div>
                         </td>
                         <td style="width: 58%; vertical-align: top;">
-                            <div class="sbm-box-head">10. Çarpışma Yerinin ve Anının Taslağı (Kroki — Cadde/Sokak, Yönler, Araç A ve B)</div>
+                            <div class="sbm-box-head">10. Çarpışma Yerinin ve Anının Taslağı (Kroki)</div>
                             <div class="sbm-kroki-print">${isBos ? renderBosKrokiSvg() : renderKrokiSvg(false)}</div>
                         </td>
                         <td style="width: 21%; vertical-align: top;">

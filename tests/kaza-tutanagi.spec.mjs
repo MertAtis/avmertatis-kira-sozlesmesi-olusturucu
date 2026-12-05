@@ -2,6 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
+import { PDFDocument } from 'pdf-lib';
 import { onErrorList } from './helpers/console-noise.mjs';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -205,5 +206,39 @@ test.describe('Kaza Tutanağı Oluşturucu', () => {
         await expect(page.locator('#kaza-A-plaka')).toHaveValue('34 ABC 123');
         await expect(page.locator('#printable-area')).toContainText('34 ABC 123');
         await expect(page.locator('#printable-area')).toContainText('OSMAN MERT');
+    });
+
+    test('K7: A4 PDF çıktısı hem dolu hem boşta tek sayfa ve A4 yüksekliğinin >= %85 ini doldurur', async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 900 });
+        await page.goto(PAGE);
+        await page.click('#tab-kaza');
+
+        await page.fill('#kaza-A-surucuAd', 'OSMAN MERT');
+        await page.fill('#kaza-A-plaka', '34 abc 123');
+        await page.locator('[data-gorus-taraf="A"][data-gorus-idx="0"]').click();
+
+        await page.emulateMedia({ media: 'print' });
+        const fillRatio = await page.evaluate(() => {
+            const r = document.querySelector('#printable-area .sbm-sheet').getBoundingClientRect();
+            return r.height / 1122;
+        });
+        expect(fillRatio).toBeGreaterThanOrEqual(0.85);
+
+        const filledPdf = await page.pdf({
+            format: 'A4',
+            printBackground: true,
+            margin: { top: '0mm', right: '0mm', bottom: '0mm', left: '0mm' },
+        });
+        const filledDoc = await PDFDocument.load(filledPdf);
+        expect(filledDoc.getPageCount()).toBe(1);
+
+        await page.evaluate(() => window.renderKazaPreview(document.getElementById('printable-area'), { bos: true }));
+        const blankPdf = await page.pdf({
+            format: 'A4',
+            printBackground: true,
+            margin: { top: '0mm', right: '0mm', bottom: '0mm', left: '0mm' },
+        });
+        const blankDoc = await PDFDocument.load(blankPdf);
+        expect(blankDoc.getPageCount()).toBe(1);
     });
 });

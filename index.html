@@ -363,7 +363,7 @@
             color: var(--label-color);
         }
 
-        input[type="text"], input[type="date"], input[type="number"], input[type="tel"], select, textarea {
+        input[type="text"], input[type="date"], input[type="time"], input[type="number"], input[type="tel"], input[type="email"], select, textarea {
             width: 100%;
             min-height: 44px;
             padding: 11px 14px;
@@ -386,7 +386,7 @@
             font-size: 15px;
         }
 
-        input[type="text"]:focus, input[type="date"]:focus, input[type="number"]:focus, input[type="tel"]:focus, select:focus, textarea:focus {
+        input[type="text"]:focus, input[type="date"]:focus, input[type="time"]:focus, input[type="number"]:focus, input[type="tel"]:focus, input[type="email"]:focus, select:focus, textarea:focus {
             outline: none;
             border-color: var(--ring);
             box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
@@ -1073,6 +1073,188 @@
             .pdf-page-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
             .pdf-dropzone { padding: 18px 12px; }
         }
+
+        /* ================================================================
+           KAZA TUTANAĞI (SBM Maddi Hasarlı Trafik Kazası Tespit Tutanağı)
+           ================================================================ */
+        .tab-row .tab-container { flex-wrap: wrap; max-width: 100%; }
+
+        .kaza-subhead {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 16px 0 10px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px dashed var(--border);
+        }
+        .kaza-subhead:first-child { margin-top: 0; }
+        .kaza-mini-btn { padding: 6px 10px !important; font-size: 0.78rem !important; min-height: 34px; }
+        .kaza-mini-btn.is-selected {
+            background: var(--primary) !important;
+            color: var(--primary-foreground) !important;
+            border-color: var(--primary) !important;
+        }
+        .kaza-muted-note { font-size: 0.78rem; color: var(--muted-foreground); }
+        .kaza-field-warn { font-size: 0.75rem; color: #b91c1c; font-weight: 600; margin-top: 3px; }
+        [data-theme="dark"] .kaza-field-warn { color: #fca5a5; }
+        .kaza-alert-warn {
+            display: flex; align-items: center; gap: 8px; margin-top: 10px;
+            padding: 10px 12px; border-radius: var(--radius); font-size: 0.82rem; font-weight: 600;
+            background: #fef3c7; border: 1px solid #f59e0b; color: #78350f;
+        }
+        .kaza-alert-danger {
+            display: flex; align-items: flex-start; gap: 10px; margin-bottom: 16px;
+            padding: 12px 14px; border-radius: var(--radius); font-size: 0.84rem; line-height: 1.45;
+            background: #fee2e2; border: 1.5px solid #dc2626; color: #7f1d1d;
+        }
+        [data-theme="dark"] .kaza-alert-warn { background: rgba(245, 158, 11, 0.16); color: #fde68a; }
+        [data-theme="dark"] .kaza-alert-danger { background: rgba(220, 38, 38, 0.2); color: #fecaca; }
+
+        .kaza-polis-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+        .kaza-compact-check { padding: 9px 12px; font-size: 0.81rem; font-weight: 500; }
+
+        .kaza-taraf-switcher {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;
+        }
+        .kaza-taraf-btn {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            min-height: 44px; padding: 10px 12px; border-radius: var(--radius);
+            border: 1.5px solid var(--border); background: var(--input-bg); color: var(--foreground);
+            font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .kaza-taraf-btn.is-active {
+            background: var(--primary); color: var(--primary-foreground); border-color: var(--primary);
+        }
+        .kaza-taraf-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 22px; height: 22px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+            border: 1.5px solid currentColor; flex-shrink: 0;
+        }
+        .kaza-taraf-panel { display: none; }
+        .kaza-taraf-panel.is-active { display: block; }
+
+        .kaza-tanik-row {
+            background: var(--input-bg); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 12px; margin-bottom: 10px;
+        }
+        .kaza-tanik-sil { margin-top: 10px; }
+
+        .kaza-ihlal-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--input-bg); }
+        .kaza-ihlal-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+        .kaza-ihlal-table th, .kaza-ihlal-table td {
+            padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left;
+        }
+        .kaza-ihlal-table thead th { background: var(--secondary); font-weight: 700; }
+        .kaza-ihlal-table tr:last-child td { border-bottom: 0; }
+        .kaza-ihlal-table .col-ab { width: 42px; text-align: center; }
+        .kaza-ihlal-chk { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; }
+
+        .kaza-darbe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+        .kaza-darbe-card {
+            background: var(--input-bg); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+        }
+        .kaza-darbe-card-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .kaza-darbe-card-head select { width: auto; min-height: 36px; padding: 6px 10px; font-size: 0.82rem; }
+        .kaza-darbe-svg { width: 132px; height: 176px; display: block; }
+        .kaza-darbe-hit { fill: rgba(37, 99, 235, 0.14); stroke: #2563eb; stroke-width: 1.2; stroke-dasharray: 2 2; cursor: pointer; }
+        .kaza-darbe-hit:hover { fill: rgba(37, 99, 235, 0.35); }
+        .kaza-darbe-hit.is-active { fill: rgba(220, 38, 38, 0.28); stroke: #dc2626; stroke-width: 2; stroke-dasharray: none; }
+        .kaza-darbe-ozet { font-size: 0.78rem; color: var(--muted-foreground); text-align: center; }
+
+        .kaza-kroki-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+        .kaza-kroki-controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+        .kaza-kroki-btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .kaza-chip-check {
+            display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+            background: var(--input-bg); border: 1px solid var(--border); border-radius: var(--radius);
+            font-size: 0.78rem; font-weight: 600; cursor: pointer;
+        }
+        .kaza-kroki-canvas-wrap {
+            border: 1.5px solid var(--border); border-radius: var(--radius); background: #fff; overflow: hidden;
+        }
+        .kaza-kroki-svg { width: 100%; height: auto; display: block; }
+        .kaza-kroki-svg.is-interactive { touch-action: none; user-select: none; }
+
+        .kaza-gorus-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+        .kaza-chip-btn {
+            border: 1px solid var(--border); background: var(--input-bg); color: var(--foreground);
+            border-radius: 999px; padding: 3px 9px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+        }
+        .kaza-chip-btn:hover { border-color: var(--ring); }
+
+        .kaza-imza-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+        .kaza-imza-box {
+            background: var(--input-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px;
+        }
+        .kaza-imza-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.82rem; font-weight: 600; }
+        .kaza-imza-canvas {
+            width: 100%; height: 100px; background: #fff; border: 1px dashed #94a3b8;
+            border-radius: 4px; touch-action: none; display: block; cursor: crosshair;
+        }
+
+        /* Resmi SBM A4 Önizleme & Baskı Sayfası (%100 siyah-beyaz) */
+        .paper-minimal.is-kaza-sheet { padding: 18px; font-size: 10px; line-height: 1.25; color: #000; background: #fff; }
+        .sbm-sheet { width: 100%; color: #000; font-family: Arial, Helvetica, sans-serif; }
+        .sbm-header { border: 1.5px solid #000; padding: 5px 8px; text-align: center; margin-bottom: 4px; }
+        .sbm-title { font-size: 13px; font-weight: 800; letter-spacing: 0.04em; }
+        .sbm-dikkat { font-size: 7.8px; line-height: 1.25; margin-top: 2px; }
+        .sbm-invalid-banner {
+            border: 1.5px solid #000; background: #f3f4f6; padding: 4px 6px;
+            font-size: 8.5px; font-weight: 700; text-align: center; margin-bottom: 4px;
+        }
+        .sbm-sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+        .sbm-top-grid td, .sbm-main-grid > tbody > tr > td, .sbm-lower-grid td, .sbm-bottom-grid td {
+            border: 1px solid #000; padding: 3px 5px; vertical-align: top; word-break: break-word; overflow-wrap: anywhere;
+        }
+        .sbm-top-grid, .sbm-main-grid, .sbm-lower-grid { margin-bottom: 4px; }
+        .sbm-box-head {
+            font-size: 8px; font-weight: 800; text-transform: uppercase;
+            background: #efefef; border-bottom: 1px solid #000; margin: -3px -5px 3px -5px; padding: 2px 5px;
+        }
+        .sbm-side-title {
+            font-size: 9.5px; font-weight: 800; text-align: center; background: #e5e5e5;
+            border-bottom: 1px solid #000; margin: -3px -5px 4px -5px; padding: 2px 4px;
+        }
+        .sbm-col-side { width: 32%; }
+        .sbm-col-mid { width: 36%; }
+        .sbm-box { border: 1px solid #000; padding: 3px 5px; margin-bottom: 4px; }
+        .sbm-box:last-child { margin-bottom: 0; }
+        .sbm-row { font-size: 7.8px; line-height: 1.28; margin-bottom: 1.5px; }
+        .sbm-row span { font-weight: 700; }
+        .sbm-val { font-size: 8.2px; line-height: 1.3; }
+        .sbm-ihlal-table th, .sbm-ihlal-table td {
+            border: 1px solid #000; padding: 1.8px 3px; font-size: 7.4px; line-height: 1.18;
+        }
+        .sbm-ihlal-table th { background: #f3f3f3; text-align: center; font-weight: 800; }
+        .sbm-ihlal-table .sbm-x { text-align: center; font-weight: 900; font-size: 9px; }
+        .sbm-hiz-satir {
+            display: flex; justify-content: space-between; gap: 6px; margin-top: 4px;
+            font-size: 7.4px; border-top: 1px solid #000; padding-top: 3px;
+        }
+        .sbm-darbe-print { display: flex; justify-content: center; margin-top: 2px; }
+        .sbm-darbe-print .kaza-darbe-svg { width: 82px; height: 108px; }
+        .sbm-darbe-text { font-size: 7.2px; text-align: center; margin-top: 2px; }
+        .sbm-kroki-print { border: 1px solid #000; margin-top: 2px; }
+        .sbm-kroki-print .kaza-kroki-svg { max-height: 132px; }
+        .sbm-gorus-print { min-height: 38px; font-size: 8px; line-height: 1.3; }
+        .sbm-imza-print { min-height: 46px; display: flex; flex-direction: column; justify-content: space-between; }
+        .sbm-imza-isim { font-size: 8px; font-weight: 700; }
+        .sbm-imza-bos { font-size: 7.5px; color: #444; border-top: 1px dotted #000; padding-top: 2px; margin-top: 22px; text-align: center; }
+        .sbm-imza-img { max-height: 34px; max-width: 140px; object-fit: contain; align-self: center; }
+
+        @media print {
+            .paper-minimal.is-kaza-sheet {
+                padding: 6mm 8mm !important;
+                font-size: 9px !important;
+            }
+            .sbm-kroki-print .kaza-kroki-svg { max-height: 120px !important; }
+        }
     </style>
 </head>
 <body>
@@ -1131,6 +1313,9 @@
                 </button>
                 <button class="tab-btn" id="tab-makbuz-emlak" role="tab" aria-selected="false" onclick="switchTab('makbuz-emlak')">
                     <i class="fa-solid fa-building-user"></i> Alındı Makbuzu (Emlakçı)
+                </button>
+                <button class="tab-btn" id="tab-kaza" role="tab" aria-selected="false" onclick="switchTab('kaza')">
+                    <i class="fa-solid fa-car-burst"></i> Kaza Tutanağı
                 </button>
             </div>
         </div>
@@ -1640,6 +1825,9 @@
                 </div>
             </div>
 
+            <!-- KAZA TUTANAĞI: SBM Maddi Hasarlı Trafik Kazası Tespit Tutanağı -->
+            <div id="kaza-form-block" style="display: none;"></div>
+
             <!-- PDF ARAÇLARI: Birleştir • Düzenle • A4'e Sığdır • Küçült -->
             <div id="pdf-araclari-form-block" style="display: none;">
 
@@ -1821,6 +2009,7 @@
 <script src="pdf-araclari.js"></script>
 <script src="pdf-sayfalar.js"></script>
 <script src="pdf-cikti.js"></script>
+<script src="kaza-tutanagi.js"></script>
 <script>
     let currentTab = 'kira';
 
@@ -1862,6 +2051,7 @@
             'anahtar': 'tab-anahtar',
             'makbuz-avukat': 'tab-makbuz-avukat',
             'makbuz-emlak': 'tab-makbuz-emlak',
+            'kaza': 'tab-kaza',
             'pdf-araclari': 'tab-pdf-araclari',
         };
         for (const [k, id] of Object.entries(tabIds)) {
@@ -1879,6 +2069,8 @@
         if (avBlock) avBlock.style.display = tab === 'makbuz-avukat' ? 'block' : 'none';
         const emlakBlock = document.getElementById('makbuz-emlak-form-block');
         if (emlakBlock) emlakBlock.style.display = tab === 'makbuz-emlak' ? 'block' : 'none';
+        const kazaBlock = document.getElementById('kaza-form-block');
+        if (kazaBlock) kazaBlock.style.display = tab === 'kaza' ? 'block' : 'none';
         const pdfBlock = document.getElementById('pdf-araclari-form-block');
         if (pdfBlock) pdfBlock.style.display = tab === 'pdf-araclari' ? 'block' : 'none';
 
@@ -1919,6 +2111,10 @@
             return;
         }
 
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
@@ -1939,12 +2135,20 @@
     function toggleDepositFields() {
         const chk = document.getElementById('kira-has-deposit');
         document.getElementById('kira-deposit-group').style.display = chk.checked ? 'block' : 'none';
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
     function toggleGuarantorFields() {
         const chk = document.getElementById('kira-has-guarantor');
         document.getElementById('kira-guarantor-group').style.display = chk.checked ? 'block' : 'none';
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
@@ -1952,6 +2156,10 @@
         const chk = document.getElementById('kira-has-vekil');
         const grp = document.getElementById('kira-vekil-group');
         if (grp) grp.style.display = chk && chk.checked ? 'block' : 'none';
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
@@ -1959,6 +2167,10 @@
         const chk = document.getElementById('tahliye-is-married');
         const grp = document.getElementById('tahliye-spouse-group');
         if (grp) grp.style.display = chk && chk.checked ? 'block' : 'none';
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
@@ -1966,6 +2178,10 @@
         const chk = document.getElementById('makbuz-av-has-not');
         const grp = document.getElementById('makbuz-av-not-group');
         if (grp) grp.style.display = chk && chk.checked ? 'block' : 'none';
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
@@ -2030,6 +2246,15 @@
 
     function renderPreview() {
         const target = document.getElementById('printable-area');
+        if (!target) return;
+        target.classList.toggle('is-kaza-sheet', currentTab === 'kaza');
+
+        if (currentTab === 'kaza') {
+            if (typeof window.renderKazaPreview === 'function') {
+                window.renderKazaPreview(target);
+            }
+            return;
+        }
 
         if (currentTab === 'kira') {
             const landlordName = document.getElementById('kira-landlord-name').value.trim();
@@ -2575,6 +2800,10 @@
         }
 
         toggleMakbuzAvNot();
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
@@ -2606,6 +2835,10 @@
         }
 
         toggleMakbuzAvNot();
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
@@ -2617,6 +2850,10 @@
         } else {
             yaziEl.value = '';
         }
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
@@ -2628,6 +2865,10 @@
         } else {
             yaziEl.value = '';
         }
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
@@ -2649,6 +2890,10 @@
             setAvKonuTuru('masraf');
             document.getElementById('makbuz-av-dosya').value = 'İstanbul 4. Asliye Hukuk Mahkemesi 2026/123 Esas';
         }
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
@@ -2663,6 +2908,10 @@
         updateMakbuzEmlakYaziyla(30000);
         document.getElementById('makbuz-emlak-tasinmaz').value = 'Kadıköy Moda Mah. 3+1 Daire Kiralaması';
         document.getElementById('makbuz-emlak-aciklama').value = 'Hizmet Ücreti olarak tahsil edilmiştir.';
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
@@ -2673,6 +2922,10 @@
         const subRadio = document.querySelector('input[name="makbuz-av-masraf-alt-turu"][value="acilis"]');
         if (subRadio) subRadio.checked = true;
         setAvKonuTuru('ucret');
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
@@ -2681,6 +2934,10 @@
         document.getElementById('makbuz-emlak-tarih').value = new Date().toISOString().slice(0, 10);
         document.getElementById('makbuz-emlak-odeme-sekli').value = 'Banka Havalesi / EFT / FAST';
         document.getElementById('makbuz-emlak-aciklama').value = 'Hizmet Ücreti olarak tahsil edilmiştir.';
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
@@ -2700,6 +2957,10 @@
         } else if (kLandlord) {
             document.getElementById('anahtar-landlord-name').value = kLandlord;
         }
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
@@ -2715,12 +2976,20 @@
         if (kLandlord) document.getElementById('tahliye-landlord-name').value = kLandlord;
 
         // Hukuki Güvenlik Kuralı: Taahhüt ve Tahliye tarihleri asla otomatik kopyalanmaz / kullanıcı tarafından girilmelidir.
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
     function resetAnahtarForm() {
         document.querySelectorAll('#anahtar-form-block input[type="text"]').forEach(i => i.value = '');
         document.getElementById('anahtar-date').value = new Date().toISOString().slice(0, 10);
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
@@ -2734,12 +3003,20 @@
         customClauses.push(txt);
         input.value = '';
         renderCustomClausesList();
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
     function deleteCustomClause(index) {
         customClauses.splice(index, 1);
         renderCustomClausesList();
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
@@ -2776,6 +3053,10 @@
         toggleGuarantorFields();
         customClauses = [];
         renderCustomClausesList();
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 
@@ -2784,6 +3065,10 @@
         const chk = document.getElementById('tahliye-is-married');
         if (chk) chk.checked = false;
         toggleTahliyeSpouseFields();
+        if (tab === 'kaza' && typeof window.initKazaTutanagi === 'function') {
+            window.initKazaTutanagi();
+        }
+
         renderPreview();
     }
 

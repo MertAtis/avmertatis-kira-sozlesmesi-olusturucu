@@ -24,14 +24,15 @@ test.describe('duman testi (canlı öncesi)', () => {
 
         await page.goto(PAGE);
 
-        // 1) Altı sekme görünmeli.
+        // 1) Yedi sekme görünmeli.
         const tabs = await page.locator('.tab-btn').allTextContents();
-        expect(tabs.length).toBe(6);
+        expect(tabs.length).toBe(7);
         expect(tabs.join(' ')).toContain('PDF Araçları');
+        expect(tabs.join(' ')).toContain('Kaza Tutanağı');
 
         // 2) Her sekme açılabilmeli ve konsol hatası üretmemeli.
         for (const id of ['tab-kira', 'tab-tahliye', 'tab-anahtar', 'tab-makbuz-avukat',
-            'tab-makbuz-emlak', 'tab-pdf-araclari']) {
+            'tab-makbuz-emlak', 'tab-kaza', 'tab-pdf-araclari']) {
             await page.click(`#${id}`);
             await page.waitForTimeout(200);
         }

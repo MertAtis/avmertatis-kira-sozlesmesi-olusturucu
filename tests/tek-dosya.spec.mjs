@@ -56,7 +56,11 @@ test.describe('tek-dosya (Bilgisayara İndir)', () => {
         await page.goto('file://' + COMPILED);
 
         const tabs = await page.locator('.tab-btn').allTextContents();
-        expect(tabs.length).toBe(6);
+        expect(tabs.length).toBe(7);
+
+        await page.click('#tab-kaza');
+        await expect(page.locator('#kaza-form-block')).toBeVisible();
+        await expect(page.locator('#printable-area')).toContainText('MADDİ HASARLI TRAFİK KAZASI TESPİT TUTANAĞI');
 
         await page.click('#tab-pdf-araclari');
         await expect(page.locator('#pdf-araclari-form-block')).toBeVisible();

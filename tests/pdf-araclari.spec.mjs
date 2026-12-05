@@ -99,7 +99,7 @@ test.describe('PDF Araçları sekmesi kabuğu', () => {
             // Farklı gruplar; belge grubunda PDF Araçları yok.
             expect(await docGroup.getAttribute('id')).not.toBe(await toolGroup.getAttribute('id'));
             await expect(docGroup.locator('#tab-pdf-araclari')).toHaveCount(0);
-            await expect(docGroup.locator('.tab-btn')).toHaveCount(5);
+            await expect(docGroup.locator('.tab-btn')).toHaveCount(6);
             // Gruplar etiketli.
             await expect(docGroup).toContainText('Belge Oluştur');
             await expect(toolGroup).toContainText('Araçlar');

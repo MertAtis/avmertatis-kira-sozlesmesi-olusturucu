@@ -21,7 +21,7 @@ const CSS_LINK_TAGS = {
     'vendor/fonts/inter.css': '<link href="vendor/fonts/inter.css" rel="stylesheet">',
     'vendor/fontawesome/css/all.min.css': '<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">',
 };
-const APP_SCRIPTS = ['pdf-tiff.js', 'pdf-araclari.js', 'pdf-sayfalar.js', 'pdf-cikti.js'];
+const APP_SCRIPTS = ['pdf-tiff.js', 'pdf-araclari.js', 'pdf-sayfalar.js', 'pdf-cikti.js', 'kaza-tutanagi.js'];
 const VERASET_PDF = path.join(repoRoot, 'belgeler', 'veraset-intikal-beyannamesi-bos.pdf');
 
 const MIME_BY_EXT = {

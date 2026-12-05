@@ -6291,8 +6291,9 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
         `;
     }
 
-    function renderDarbeSvg(tarafKey, interactive) {
-        const arac = state[tarafKey];
+    function renderDarbeSvg(tarafKey, interactive, srcState) {
+        const s = srcState || state;
+        const arac = s[tarafKey];
         const seciliSet = new Set(arac.darbeler || []);
         const noktalar = DARBE_NOKTALARI.map((n) => {
             const aktif = seciliSet.has(n.id);
@@ -6947,6 +6948,9 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                 <button type="button" class="btn btn-shadcn-primary" id="kaza-btn-yazdir" onclick="handlePrint()">
                     <i class="fa-solid fa-print"></i> Yazdır / PDF Kaydet (Tek Sayfa A4)
                 </button>
+                <button type="button" class="btn btn-shadcn-outline" id="kaza-btn-bos-yazdir">
+                    <i class="fa-regular fa-file-lines"></i> Boş Tutanak Yazdır (Elle Doldurmalık)
+                </button>
                 <button type="button" class="btn btn-shadcn-outline" id="kaza-btn-sifirla">
                     <i class="fa-solid fa-rotate-left"></i> Tutanağı Temizle
                 </button>
@@ -7450,6 +7454,25 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                 return;
             }
 
+            // Boş resmi tutanak yazdır (form state'ini bozmadan geçici boş A4 basar)
+            if (btn.id === 'kaza-btn-bos-yazdir') {
+                const target = document.getElementById('printable-area');
+                if (target) {
+                    renderKazaPreview(target, { bos: true });
+                    let restored = false;
+                    const restore = () => {
+                        if (restored) return;
+                        restored = true;
+                        renderKazaPreview(target);
+                    };
+                    window.addEventListener('afterprint', restore, { once: true });
+                    if (typeof window.handlePrint === 'function') window.handlePrint();
+                    else window.print();
+                    setTimeout(restore, 1000);
+                }
+                return;
+            }
+
             // Tutanağı sıfırla
             if (btn.id === 'kaza-btn-sifirla') {
                 state = varsayilanDurum();
@@ -7483,15 +7506,35 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
         return s ? esc(s) : (dots || '………………………………');
     }
 
-    function aracSutunHtml(key) {
-        const d = state[key];
+    function bosResmiDurum() {
+        const temizArac = () => ({
+            ...bosArac('otomobil'),
+            ehliyetSinif: '',
+            kullanim: '',
+        });
+        return {
+            ...varsayilanDurum(),
+            kazaTarihi: '',
+            kazaSaati: '',
+            A: temizArac(),
+            B: temizArac(),
+        };
+    }
+
+    function renderBosKrokiSvg() {
+        return `<svg viewBox="0 0 400 240" class="kaza-kroki-svg" aria-label="Boş çarpışma yeri ve anı krokisi"><rect x="0" y="0" width="400" height="240" fill="#fff"/></svg>`;
+    }
+
+    function aracSutunHtml(key, srcState, isBos) {
+        const d = srcState[key];
+        const sinifText = isBos ? '……' : esc(d.ehliyetSinif || '……');
         return `
             <div class="sbm-side-title">ARAÇ ${key}</div>
             <div class="sbm-box">
                 <div class="sbm-box-head">4. Sürücü Bilgileri</div>
                 <div class="sbm-row"><span>Adı Soyadı:</span> <strong>${valOrDots(d.surucuAd)}</strong></div>
                 <div class="sbm-row"><span>T.C. Kimlik / Pasaport:</span> ${valOrDots(d.surucuTc)}</div>
-                <div class="sbm-row"><span>Sürücü Belge No / Sınıf:</span> ${valOrDots(d.ehliyetNo, '……………')} (${esc(d.ehliyetSinif || '-')})</div>
+                <div class="sbm-row"><span>Sürücü Belge No / Sınıf:</span> ${valOrDots(d.ehliyetNo, '……………')} (${sinifText})</div>
                 <div class="sbm-row"><span>Alındığı Yer:</span> ${valOrDots(d.ehliyetYer)}</div>
                 <div class="sbm-row"><span>Adres:</span> ${valOrDots(d.surucuAdres)}</div>
                 <div class="sbm-row"><span>Tel / E-posta:</span> ${valOrDots(d.surucuTel, '……………')} ${d.surucuEposta ? '· ' + esc(d.surucuEposta) : ''}</div>
@@ -7514,32 +7557,39 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
             </div>
             <div class="sbm-box">
                 <div class="sbm-box-head">8. Yeşil Kart (Yabancı Araç İse)</div>
-                <div class="sbm-row"><span>Belge No / Ülke:</span> ${d.yabanciPlaka ? `${valOrDots(d.yesilKartNo, '………')} / ${valOrDots(d.yesilKartUlke, '……')}` : '—'}</div>
-                <div class="sbm-row"><span>Geçerlilik:</span> ${d.yabanciPlaka ? valOrDots(d.yesilKartGecerlilik, '………') : '—'}</div>
+                <div class="sbm-row"><span>Belge No / Ülke:</span> ${isBos ? '……… / ……' : (d.yabanciPlaka ? `${valOrDots(d.yesilKartNo, '………')} / ${valOrDots(d.yesilKartUlke, '……')}` : '—')}</div>
+                <div class="sbm-row"><span>Geçerlilik:</span> ${isBos ? '………' : (d.yabanciPlaka ? valOrDots(d.yesilKartGecerlilik, '………') : '—')}</div>
             </div>
         `;
     }
 
-    function renderKazaPreview(target) {
+    function renderKazaPreview(target, opts) {
         if (!target) return;
+        const isBos = !!(opts && opts.bos);
+        const s = isBos ? bosResmiDurum() : state;
 
         const yerParcalari = [
-            state.il ? `İl: ${esc(state.il)}` : '',
-            state.ilce ? `İlçe: ${esc(state.ilce)}` : '',
-            state.mahalle ? `Mahalle/Semt: ${esc(state.mahalle)}` : '',
-            state.caddeSokak ? `Cadde/Sokak: ${esc(state.caddeSokak)}` : '',
-            state.adresDetay ? esc(state.adresDetay) : '',
-            state.gpsKoordinat ? `GPS: ${esc(state.gpsKoordinat)}` : '',
+            s.il ? `İl: ${esc(s.il)}` : '',
+            s.ilce ? `İlçe: ${esc(s.ilce)}` : '',
+            s.mahalle ? `Mahalle/Semt: ${esc(s.mahalle)}` : '',
+            s.caddeSokak ? `Cadde/Sokak: ${esc(s.caddeSokak)}` : '',
+            s.adresDetay ? esc(s.adresDetay) : '',
+            s.gpsKoordinat ? `GPS: ${esc(s.gpsKoordinat)}` : '',
         ].filter(Boolean);
 
-        const tanikMetni = state.taniklar.length
-            ? state.taniklar.map((t, i) => `${i + 1}) ${valOrDots(t.ad, '……')} ${t.tel ? '(' + esc(t.tel) + ')' : ''} ${t.adres ? '- ' + esc(t.adres) : ''}`).join('<br>')
+        const tanikMetni = s.taniklar.length
+            ? s.taniklar.map((t, i) => `${i + 1}) ${valOrDots(t.ad, '……')} ${t.tel ? '(' + esc(t.tel) + ')' : ''} ${t.adres ? '- ' + esc(t.adres) : ''}`).join('<br>')
             : '……………………………………………………………………';
 
-        const aktifPolis = POLIS_KONTROLLERI.filter((k) => state.polisKontrol[k.key]);
+        const aktifPolis = POLIS_KONTROLLERI.filter((k) => s.polisKontrol[k.key]);
         const polisBant = aktifPolis.length
             ? `<div class="sbm-invalid-banner">UYARI: Polis / Jandarma çağırma şartı işaretli (${aktifPolis.map((p) => esc(p.label)).join('; ')}). Anlaşmalı tutanak geçersizdir!</div>`
             : '';
+
+        const hizText = (arac) => {
+            if (isBos) return '…… km/s / …… m';
+            return `${arac.hiz ? esc(arac.hiz) + ' km/s' : '—'}${arac.frenIzi ? ' / ' + esc(arac.frenIzi) + 'm' : ''}`;
+        };
 
         target.innerHTML = `
             <div class="sbm-sheet">
@@ -7556,7 +7606,7 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                     <tr>
                         <td style="width: 22%;">
                             <div class="sbm-box-head">1. Kaza Tarihi ve Saati</div>
-                            <div class="sbm-val">Tarih: <strong>${formatDateTr(state.kazaTarihi)}</strong><br>Saat: <strong>${valOrDots(state.kazaSaati, '……:……')}</strong></div>
+                            <div class="sbm-val">Tarih: <strong>${formatDateTr(s.kazaTarihi)}</strong><br>Saat: <strong>${valOrDots(s.kazaSaati, '……:……')}</strong></div>
                         </td>
                         <td style="width: 44%;">
                             <div class="sbm-box-head">2. Kaza Yeri</div>
@@ -7572,7 +7622,7 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                 <!-- 4, 5, 6, 7, 8 Ana Matris -->
                 <table class="sbm-main-grid">
                     <tr>
-                        <td class="sbm-col-side">${aracSutunHtml('A')}</td>
+                        <td class="sbm-col-side">${aracSutunHtml('A', s, isBos)}</td>
                         <td class="sbm-col-mid">
                             <div class="sbm-box-head" style="text-align:center;">7. Uygun Kutulara (X) İşareti Koyunuz</div>
                             <table class="sbm-ihlal-table">
@@ -7585,7 +7635,7 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                                 </thead>
                                 <tbody>
                                     ${IHLAL_MADDELERI.map((m) => {
-                                        const r = state.ihlaller[String(m.id)] || {};
+                                        const r = s.ihlaller[String(m.id)] || {};
                                         return `
                                             <tr>
                                                 <td class="sbm-x">${r.A ? 'X' : ''}</td>
@@ -7597,11 +7647,11 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                                 </tbody>
                             </table>
                             <div class="sbm-hiz-satir">
-                                <span><strong>A Hız/Fren:</strong> ${state.A.hiz ? esc(state.A.hiz) + ' km/s' : '—'}${state.A.frenIzi ? ' / ' + esc(state.A.frenIzi) + 'm' : ''}</span>
-                                <span><strong>B Hız/Fren:</strong> ${state.B.hiz ? esc(state.B.hiz) + ' km/s' : '—'}${state.B.frenIzi ? ' / ' + esc(state.B.frenIzi) + 'm' : ''}</span>
+                                <span><strong>A Hız/Fren:</strong> ${hizText(s.A)}</span>
+                                <span><strong>B Hız/Fren:</strong> ${hizText(s.B)}</span>
                             </div>
                         </td>
-                        <td class="sbm-col-side">${aracSutunHtml('B')}</td>
+                        <td class="sbm-col-side">${aracSutunHtml('B', s, isBos)}</td>
                     </tr>
                 </table>
 
@@ -7610,17 +7660,17 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                     <tr>
                         <td style="width: 21%; vertical-align: top;">
                             <div class="sbm-box-head">9. İlk Darbe Aldığı Yer (A)</div>
-                            <div class="sbm-darbe-print">${renderDarbeSvg('A', false)}</div>
-                            <div class="sbm-darbe-text">${state.A.darbeler.length ? esc(darbeOzetMetni('A')) : 'Ok (→) ile gösteriniz'}</div>
+                            <div class="sbm-darbe-print">${renderDarbeSvg('A', false, s)}</div>
+                            <div class="sbm-darbe-text">${s.A.darbeler.length ? esc(darbeOzetMetni('A')) : 'Ok (→) ile gösteriniz'}</div>
                         </td>
                         <td style="width: 58%; vertical-align: top;">
                             <div class="sbm-box-head">10. Çarpışma Yerinin ve Anının Taslağı (Kroki — Cadde/Sokak, Yönler, Araç A ve B)</div>
-                            <div class="sbm-kroki-print">${renderKrokiSvg(false)}</div>
+                            <div class="sbm-kroki-print">${isBos ? renderBosKrokiSvg() : renderKrokiSvg(false)}</div>
                         </td>
                         <td style="width: 21%; vertical-align: top;">
                             <div class="sbm-box-head">9. İlk Darbe Aldığı Yer (B)</div>
-                            <div class="sbm-darbe-print">${renderDarbeSvg('B', false)}</div>
-                            <div class="sbm-darbe-text">${state.B.darbeler.length ? esc(darbeOzetMetni('B')) : 'Ok (→) ile gösteriniz'}</div>
+                            <div class="sbm-darbe-print">${renderDarbeSvg('B', false, s)}</div>
+                            <div class="sbm-darbe-text">${s.B.darbeler.length ? esc(darbeOzetMetni('B')) : 'Ok (→) ile gösteriniz'}</div>
                         </td>
                     </tr>
                 </table>
@@ -7630,26 +7680,26 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                     <tr>
                         <td style="width: 50%; vertical-align: top;">
                             <div class="sbm-box-head">11. Sürücü A Görüşleri</div>
-                            <div class="sbm-gorus-print">${state.A.gorus ? esc(state.A.gorus).replace(/\n/g, '<br>') : '<br><br>'}</div>
+                            <div class="sbm-gorus-print">${s.A.gorus ? esc(s.A.gorus).replace(/\n/g, '<br>') : '<br><br>'}</div>
                         </td>
                         <td style="width: 50%; vertical-align: top;">
                             <div class="sbm-box-head">11. Sürücü B Görüşleri</div>
-                            <div class="sbm-gorus-print">${state.B.gorus ? esc(state.B.gorus).replace(/\n/g, '<br>') : '<br><br>'}</div>
+                            <div class="sbm-gorus-print">${s.B.gorus ? esc(s.B.gorus).replace(/\n/g, '<br>') : '<br><br>'}</div>
                         </td>
                     </tr>
                     <tr>
                         <td>
                             <div class="sbm-box-head">12. Sürücü A İmzası (İmzasız tutanak geçersizdir)</div>
                             <div class="sbm-imza-print">
-                                <div class="sbm-imza-isim">${valOrDots(state.A.surucuAd, 'Ad Soyad')}</div>
-                                ${state.dijitalImzaAcik && state.A.imzaDataUrl ? `<img src="${state.A.imzaDataUrl}" alt="Sürücü A İmzası" class="sbm-imza-img">` : '<div class="sbm-imza-bos">İmza</div>'}
+                                <div class="sbm-imza-isim">${valOrDots(s.A.surucuAd, 'Ad Soyad')}</div>
+                                ${s.dijitalImzaAcik && s.A.imzaDataUrl ? `<img src="${s.A.imzaDataUrl}" alt="Sürücü A İmzası" class="sbm-imza-img">` : '<div class="sbm-imza-bos">İmza</div>'}
                             </div>
                         </td>
                         <td>
                             <div class="sbm-box-head">12. Sürücü B İmzası (İmzasız tutanak geçersizdir)</div>
                             <div class="sbm-imza-print">
-                                <div class="sbm-imza-isim">${valOrDots(state.B.surucuAd, 'Ad Soyad')}</div>
-                                ${state.dijitalImzaAcik && state.B.imzaDataUrl ? `<img src="${state.B.imzaDataUrl}" alt="Sürücü B İmzası" class="sbm-imza-img">` : '<div class="sbm-imza-bos">İmza</div>'}
+                                <div class="sbm-imza-isim">${valOrDots(s.B.surucuAd, 'Ad Soyad')}</div>
+                                ${s.dijitalImzaAcik && s.B.imzaDataUrl ? `<img src="${s.B.imzaDataUrl}" alt="Sürücü B İmzası" class="sbm-imza-img">` : '<div class="sbm-imza-bos">İmza</div>'}
                             </div>
                         </td>
                     </tr>

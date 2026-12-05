@@ -169,4 +169,36 @@ test.describe('Kaza Tutanağı Oluşturucu', () => {
         await expect(page.locator('#printable-area')).not.toHaveClass(/is-kaza-sheet/);
         await expect(page.locator('#printable-area')).toContainText('KİRA SÖZLEŞMESİ');
     });
+
+    test('K6: Boş Tutanak Yazdır form verisini koruyarak tam boş SBM formu basar', async ({ page }) => {
+        await page.goto(PAGE);
+        await page.click('#tab-kaza');
+
+        await page.fill('#kaza-A-surucuAd', 'OSMAN MERT');
+        await page.fill('#kaza-A-plaka', '34 abc 123');
+        await expect(page.locator('#printable-area')).toContainText('34 ABC 123');
+
+        await page.evaluate(() => {
+            window.__printedHtml = null;
+            window.print = () => {
+                window.__printedHtml = document.getElementById('printable-area').innerHTML;
+            };
+        });
+
+        await page.click('#kaza-btn-bos-yazdir');
+
+        const printed = await page.evaluate(() => window.__printedHtml);
+        expect(printed).toContain('MADDİ HASARLI TRAFİK KAZASI TESPİT TUTANAĞI');
+        expect(printed).not.toContain('34 ABC 123');
+        expect(printed).not.toContain('OSMAN MERT');
+        expect(printed).not.toContain('Hususi');
+        expect(printed).not.toContain('…………… (B)');
+        expect(printed).toContain('…………… (……)');
+        expect(printed).not.toContain('data-kroki-item');
+
+        // Baskı sonrası form verisi ve dolu önizleme geri gelmeli
+        await expect(page.locator('#kaza-A-plaka')).toHaveValue('34 ABC 123');
+        await expect(page.locator('#printable-area')).toContainText('34 ABC 123');
+        await expect(page.locator('#printable-area')).toContainText('OSMAN MERT');
+    });
 });

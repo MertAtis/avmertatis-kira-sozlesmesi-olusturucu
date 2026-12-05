@@ -1509,6 +1509,14 @@
         .sbm-imza-bos { font-size: 7.5px; color: #444; border-top: 1px dotted #000; padding-top: 2px; margin-top: 22px; text-align: center; }
         .sbm-imza-img { max-height: 34px; max-width: 140px; object-fit: contain; align-self: center; }
 
+        /* Boş (Elle Doldurmalık) Matbu Yazım Çizgileri */
+        .sbm-fill-row { display: flex; align-items: flex-end; gap: 4px; min-height: 15px; margin-bottom: 2.5px; }
+        .sbm-fill-row span { font-weight: 700; white-space: nowrap; }
+        .sbm-fill-line { flex: 1; border-bottom: 1px dotted #000; min-height: 11px; }
+        .sbm-extra-line { display: block; width: 100%; border-bottom: 1px dotted #000; height: 14px; margin-bottom: 2px; }
+        .sbm-write-lines { display: flex; flex-direction: column; justify-content: space-between; height: 70px; padding-top: 4px; }
+        .sbm-write-lines > span { display: block; width: 100%; border-bottom: 1px dotted #000; height: 15px; }
+
         @media print {
             .paper-minimal.is-kaza-sheet {
                 width: 210mm !important;
@@ -1553,6 +1561,21 @@
             .paper-minimal.is-kaza-sheet .sbm-imza-isim { font-size: 9px; }
             .paper-minimal.is-kaza-sheet .sbm-imza-bos { font-size: 8.5px; margin-top: 32px; }
             .paper-minimal.is-kaza-sheet .sbm-imza-img { max-height: 44px; }
+
+            /* Boş matbu formda kalemle yazım için yan sütunlar ve boş satırlar genişler */
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-col-side { width: 35%; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-col-mid { width: 30%; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-ihlal-table th:first-child,
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-ihlal-table th:last-child { width: 22px !important; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-ihlal-table th,
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-ihlal-table td { font-size: 8.1px; padding: 2.5px 3px; line-height: 1.2; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-fill-row { min-height: 16px; margin-bottom: 3px; font-size: 8.8px; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-extra-line { height: 15px; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-gorus-print { min-height: 78px; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-write-lines { height: 76px; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-write-lines > span { height: 17px; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-kroki-print .kaza-kroki-svg { max-height: 170px !important; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-imza-print { min-height: 58px; }
         }
     </style>
 </head>
@@ -7591,16 +7614,55 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
         return `<svg viewBox="0 0 400 240" class="kaza-kroki-svg" aria-label="Boş çarpışma yeri ve anı krokisi"><rect x="0" y="0" width="400" height="240" fill="#fff"/></svg>`;
     }
 
+    function bosSatir(label) {
+        return `<div class="sbm-fill-row"><span>${label}</span><span class="sbm-fill-line"></span></div>`;
+    }
+
     function aracSutunHtml(key, srcState, isBos) {
         const d = srcState[key];
-        const sinifText = isBos ? '……' : esc(d.ehliyetSinif || '……');
+        if (isBos) {
+            return `
+                <div class="sbm-side-title">ARAÇ ${key}</div>
+                <div class="sbm-box">
+                    <div class="sbm-box-head">4. Sürücü Bilgileri</div>
+                    ${bosSatir('Adı Soyadı:')}
+                    ${bosSatir('T.C. Kimlik / Pasaport:')}
+                    ${bosSatir('Ehliyet No / Sınıf:')}
+                    ${bosSatir('Alındığı Yer:')}
+                    ${bosSatir('Adres:')}
+                    <span class="sbm-extra-line"></span>
+                    ${bosSatir('Cep Tel / E-posta:')}
+                </div>
+                <div class="sbm-box">
+                    <div class="sbm-box-head">5. Araç Bilgileri</div>
+                    ${bosSatir('Plaka:')}
+                    ${bosSatir('Marka ve Model:')}
+                    ${bosSatir('Şasi No:')}
+                    ${bosSatir('Kullanım Şekli:')}
+                </div>
+                <div class="sbm-box">
+                    <div class="sbm-box-head">6. Trafik Sigortası Poliçe Bilgileri</div>
+                    ${bosSatir('Sigortalı Ad / Unvan:')}
+                    ${bosSatir('TCKN / VKN:')}
+                    ${bosSatir('Sigorta Şirketi:')}
+                    ${bosSatir('Acente / Poliçe No:')}
+                    ${bosSatir('TRAMER Belge No:')}
+                    ${bosSatir('Başlangıç - Bitiş:')}
+                </div>
+                <div class="sbm-box">
+                    <div class="sbm-box-head">8. Yeşil Kart (Yabancı Araç İse)</div>
+                    ${bosSatir('Belge No / Ülke:')}
+                    ${bosSatir('Geçerlilik:')}
+                </div>
+            `;
+        }
         return `
             <div class="sbm-side-title">ARAÇ ${key}</div>
             <div class="sbm-box">
                 <div class="sbm-box-head">4. Sürücü Bilgileri</div>
                 <div class="sbm-row"><span>Adı Soyadı:</span> <strong>${valOrDots(d.surucuAd)}</strong></div>
                 <div class="sbm-row"><span>T.C. Kimlik / Pasaport:</span> ${valOrDots(d.surucuTc)}</div>
-                <div class="sbm-row"><span>Sürücü Belge No / Sınıf:</span> ${valOrDots(d.ehliyetNo, '……………')} (${sinifText})</div>
+                <div class="sbm-row"><span>Sürücü Belge No / Sınıf:</span> ${valOrDots(d.ehliyetNo, '……………')} (${esc(d.ehliyetSinif || '……')})</div>
                 <div class="sbm-row"><span>Alındığı Yer:</span> ${valOrDots(d.ehliyetYer)}</div>
                 <div class="sbm-row"><span>Adres:</span> ${valOrDots(d.surucuAdres)}</div>
                 <div class="sbm-row"><span>Tel / E-posta:</span> ${valOrDots(d.surucuTel, '……………')} ${d.surucuEposta ? '· ' + esc(d.surucuEposta) : ''}</div>
@@ -7623,8 +7685,8 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
             </div>
             <div class="sbm-box">
                 <div class="sbm-box-head">8. Yeşil Kart (Yabancı Araç İse)</div>
-                <div class="sbm-row"><span>Belge No / Ülke:</span> ${isBos ? '……… / ……' : (d.yabanciPlaka ? `${valOrDots(d.yesilKartNo, '………')} / ${valOrDots(d.yesilKartUlke, '……')}` : '—')}</div>
-                <div class="sbm-row"><span>Geçerlilik:</span> ${isBos ? '………' : (d.yabanciPlaka ? valOrDots(d.yesilKartGecerlilik, '………') : '—')}</div>
+                <div class="sbm-row"><span>Belge No / Ülke:</span> ${d.yabanciPlaka ? `${valOrDots(d.yesilKartNo, '………')} / ${valOrDots(d.yesilKartUlke, '……')}` : '—'}</div>
+                <div class="sbm-row"><span>Geçerlilik:</span> ${d.yabanciPlaka ? valOrDots(d.yesilKartGecerlilik, '………') : '—'}</div>
             </div>
         `;
     }
@@ -7657,8 +7719,15 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
             return `${arac.hiz ? esc(arac.hiz) + ' km/s' : '—'}${arac.frenIzi ? ' / ' + esc(arac.frenIzi) + 'm' : ''}`;
         };
 
+        const gorusAlani = (arac) => {
+            if (isBos) {
+                return '<div class="sbm-write-lines"><span></span><span></span><span></span><span></span></div>';
+            }
+            return arac.gorus ? esc(arac.gorus).replace(/\n/g, '<br>') : '<br><br>';
+        };
+
         target.innerHTML = `
-            <div class="sbm-sheet">
+            <div class="sbm-sheet ${isBos ? 'is-bos-sheet' : ''}">
                 <div class="sbm-header">
                     <div class="sbm-title">MADDİ HASARLI TRAFİK KAZASI TESPİT TUTANAĞI</div>
                     <div class="sbm-dikkat">
@@ -7672,15 +7741,21 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                     <tr>
                         <td style="width: 22%;">
                             <div class="sbm-box-head">1. Kaza Tarihi ve Saati</div>
-                            <div class="sbm-val">Tarih: <strong>${formatDateTr(s.kazaTarihi)}</strong><br>Saat: <strong>${valOrDots(s.kazaSaati, '……:……')}</strong></div>
+                            ${isBos
+                                ? `${bosSatir('Tarih:')}${bosSatir('Saat:')}`
+                                : `<div class="sbm-val">Tarih: <strong>${formatDateTr(s.kazaTarihi)}</strong><br>Saat: <strong>${valOrDots(s.kazaSaati, '……:……')}</strong></div>`}
                         </td>
                         <td style="width: 44%;">
                             <div class="sbm-box-head">2. Kaza Yeri</div>
-                            <div class="sbm-val">${yerParcalari.length ? yerParcalari.join(' · ') : 'İl / İlçe / Mahalle / Cadde ve Sokak: …………………………………………………'}</div>
+                            ${isBos
+                                ? `${bosSatir('İl / İlçe:')}${bosSatir('Mah. / Cadde / Sokak:')}`
+                                : `<div class="sbm-val">${yerParcalari.length ? yerParcalari.join(' · ') : 'İl / İlçe / Mahalle / Cadde ve Sokak: …………………………………………………'}</div>`}
                         </td>
                         <td style="width: 34%;">
                             <div class="sbm-box-head">3. Görgü Tanıkları (Adı, Adresi, Tel)</div>
-                            <div class="sbm-val">${tanikMetni}</div>
+                            ${isBos
+                                ? `${bosSatir('1)')}${bosSatir('2)')}`
+                                : `<div class="sbm-val">${tanikMetni}</div>`}
                         </td>
                     </tr>
                 </table>
@@ -7746,25 +7821,25 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
                     <tr>
                         <td style="width: 50%; vertical-align: top;">
                             <div class="sbm-box-head">11. Sürücü A Görüşleri</div>
-                            <div class="sbm-gorus-print">${s.A.gorus ? esc(s.A.gorus).replace(/\n/g, '<br>') : '<br><br>'}</div>
+                            <div class="sbm-gorus-print">${gorusAlani(s.A)}</div>
                         </td>
                         <td style="width: 50%; vertical-align: top;">
                             <div class="sbm-box-head">11. Sürücü B Görüşleri</div>
-                            <div class="sbm-gorus-print">${s.B.gorus ? esc(s.B.gorus).replace(/\n/g, '<br>') : '<br><br>'}</div>
+                            <div class="sbm-gorus-print">${gorusAlani(s.B)}</div>
                         </td>
                     </tr>
                     <tr>
                         <td>
                             <div class="sbm-box-head">12. Sürücü A İmzası (İmzasız tutanak geçersizdir)</div>
                             <div class="sbm-imza-print">
-                                <div class="sbm-imza-isim">${valOrDots(s.A.surucuAd, 'Ad Soyad')}</div>
+                                ${isBos ? bosSatir('Ad Soyad:') : `<div class="sbm-imza-isim">${valOrDots(s.A.surucuAd, 'Ad Soyad')}</div>`}
                                 ${s.dijitalImzaAcik && s.A.imzaDataUrl ? `<img src="${s.A.imzaDataUrl}" alt="Sürücü A İmzası" class="sbm-imza-img">` : '<div class="sbm-imza-bos">İmza</div>'}
                             </div>
                         </td>
                         <td>
                             <div class="sbm-box-head">12. Sürücü B İmzası (İmzasız tutanak geçersizdir)</div>
                             <div class="sbm-imza-print">
-                                <div class="sbm-imza-isim">${valOrDots(s.B.surucuAd, 'Ad Soyad')}</div>
+                                ${isBos ? bosSatir('Ad Soyad:') : `<div class="sbm-imza-isim">${valOrDots(s.B.surucuAd, 'Ad Soyad')}</div>`}
                                 ${s.dijitalImzaAcik && s.B.imzaDataUrl ? `<img src="${s.B.imzaDataUrl}" alt="Sürücü B İmzası" class="sbm-imza-img">` : '<div class="sbm-imza-bos">İmza</div>'}
                             </div>
                         </td>

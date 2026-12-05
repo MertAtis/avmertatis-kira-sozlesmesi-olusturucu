@@ -195,11 +195,11 @@ test.describe('Kaza Tutanağı Oluşturucu', () => {
 
         const printed = await page.evaluate(() => window.__printedHtml);
         expect(printed).toContain('MADDİ HASARLI TRAFİK KAZASI TESPİT TUTANAĞI');
+        expect(printed).toContain('is-bos-sheet');
+        expect(printed).toContain('sbm-fill-line');
         expect(printed).not.toContain('34 ABC 123');
         expect(printed).not.toContain('OSMAN MERT');
         expect(printed).not.toContain('Hususi');
-        expect(printed).not.toContain('…………… (B)');
-        expect(printed).toContain('…………… (……)');
         expect(printed).not.toContain('data-kroki-item');
 
         // Baskı sonrası form verisi ve dolu önizleme geri gelmeli

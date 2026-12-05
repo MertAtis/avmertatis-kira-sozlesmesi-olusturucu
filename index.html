@@ -1248,6 +1248,14 @@
         .sbm-imza-bos { font-size: 7.5px; color: #444; border-top: 1px dotted #000; padding-top: 2px; margin-top: 22px; text-align: center; }
         .sbm-imza-img { max-height: 34px; max-width: 140px; object-fit: contain; align-self: center; }
 
+        /* Boş (Elle Doldurmalık) Matbu Yazım Çizgileri */
+        .sbm-fill-row { display: flex; align-items: flex-end; gap: 4px; min-height: 15px; margin-bottom: 2.5px; }
+        .sbm-fill-row span { font-weight: 700; white-space: nowrap; }
+        .sbm-fill-line { flex: 1; border-bottom: 1px dotted #000; min-height: 11px; }
+        .sbm-extra-line { display: block; width: 100%; border-bottom: 1px dotted #000; height: 14px; margin-bottom: 2px; }
+        .sbm-write-lines { display: flex; flex-direction: column; justify-content: space-between; height: 70px; padding-top: 4px; }
+        .sbm-write-lines > span { display: block; width: 100%; border-bottom: 1px dotted #000; height: 15px; }
+
         @media print {
             .paper-minimal.is-kaza-sheet {
                 width: 210mm !important;
@@ -1292,6 +1300,21 @@
             .paper-minimal.is-kaza-sheet .sbm-imza-isim { font-size: 9px; }
             .paper-minimal.is-kaza-sheet .sbm-imza-bos { font-size: 8.5px; margin-top: 32px; }
             .paper-minimal.is-kaza-sheet .sbm-imza-img { max-height: 44px; }
+
+            /* Boş matbu formda kalemle yazım için yan sütunlar ve boş satırlar genişler */
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-col-side { width: 35%; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-col-mid { width: 30%; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-ihlal-table th:first-child,
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-ihlal-table th:last-child { width: 22px !important; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-ihlal-table th,
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-ihlal-table td { font-size: 8.1px; padding: 2.5px 3px; line-height: 1.2; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-fill-row { min-height: 16px; margin-bottom: 3px; font-size: 8.8px; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-extra-line { height: 15px; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-gorus-print { min-height: 78px; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-write-lines { height: 76px; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-write-lines > span { height: 17px; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-kroki-print .kaza-kroki-svg { max-height: 170px !important; }
+            .paper-minimal.is-kaza-sheet .sbm-sheet.is-bos-sheet .sbm-imza-print { min-height: 58px; }
         }
     </style>
 </head>

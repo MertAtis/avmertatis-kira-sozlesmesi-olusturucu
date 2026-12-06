@@ -1692,18 +1692,27 @@
                 return;
             }
 
-            // GPS koordinatı (yalnızca cihaz konum sensörü — ağ isteği yapmaz)
+            // GPS koordinatı (yalnızca yüksek doğruluklu cihaz konum sensörü — sapmalıysa eklemez)
             if (btn.id === 'kaza-btn-gps') {
                 const statusEl = document.getElementById('kaza-gps-durum');
+                const MAX_GPS_ACCURACY_M = 50;
                 if (!navigator.geolocation) {
                     if (statusEl) statusEl.textContent = 'Tarayıcı konum özelliğini desteklemiyor.';
                     return;
                 }
                 const yazBasari = (pos) => {
+                    const acc = pos && pos.coords ? pos.coords.accuracy : NaN;
+                    if (!Number.isFinite(acc) || acc > MAX_GPS_ACCURACY_M) {
+                        const metre = Number.isFinite(acc) ? `±${Math.round(acc)} m` : 'bilinmiyor';
+                        if (statusEl) {
+                            statusEl.textContent = `Konum hassasiyeti yetersiz (${metre}). Yanlış konum yazılmaması için koordinat eklenmedi; açık alanda tekrar deneyiniz.`;
+                        }
+                        return;
+                    }
                     const lat = pos.coords.latitude.toFixed(6);
                     const lon = pos.coords.longitude.toFixed(6);
                     state.gpsKoordinat = `${lat}, ${lon}`;
-                    state.gpsHassasiyet = Number.isFinite(pos.coords.accuracy) ? Math.round(pos.coords.accuracy) : null;
+                    state.gpsHassasiyet = Math.round(acc);
                     if (statusEl) statusEl.innerHTML = gpsDurumHtml();
                     notifyPreview();
                 };
@@ -1712,29 +1721,18 @@
                     if (err && err.code === 1) {
                         statusEl.textContent = 'Konum izni reddedildi. Tarayıcı ayarlarından konum izni veriniz.';
                     } else if (err && err.code === 2) {
-                        statusEl.textContent = 'Konum servisi kapalı veya GPS sinyali alınamıyor.';
+                        statusEl.textContent = 'Konum servisi kapalı veya GPS sinyali alınamıyor; koordinat eklenmedi.';
                     } else if (err && err.code === 3) {
-                        statusEl.textContent = 'Konum alma zaman aşımına uğradı; açık alanda tekrar deneyiniz.';
+                        statusEl.textContent = 'Yüksek doğruluklu GPS sinyali zaman aşımına uğradı; açık alanda tekrar deneyiniz.';
                     } else {
-                        statusEl.textContent = 'Konum alınamadı.';
+                        statusEl.textContent = 'Doğru konum alınamadı; koordinat eklenmedi.';
                     }
                 };
-                if (statusEl) statusEl.textContent = 'Cihazdan GPS koordinatı alınıyor...';
+                if (statusEl) statusEl.textContent = 'Yüksek doğruluklu GPS konumu alınıyor...';
                 navigator.geolocation.getCurrentPosition(
                     yazBasari,
-                    (err) => {
-                        if (err && (err.code === 2 || err.code === 3)) {
-                            if (statusEl) statusEl.textContent = 'Yüksek doğruluk zaman aşımına uğradı, standart konum deneniyor...';
-                            navigator.geolocation.getCurrentPosition(
-                                yazBasari,
-                                yazHata,
-                                { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
-                            );
-                        } else {
-                            yazHata(err);
-                        }
-                    },
-                    { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
+                    yazHata,
+                    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
                 );
                 return;
             }

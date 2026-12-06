@@ -244,40 +244,41 @@ test.describe('Kaza Tutanağı Oluşturucu', () => {
         expect(blankDoc.getPageCount()).toBe(1);
     });
 
-    test('K8: GPS yüksek doğruluk zaman aşımında standart konuma düşer, hassasiyet gösterir ve tek tıkla silinir', async ({ page }) => {
+    test('K8: GPS hassasiyeti yetersizse koordinat yazmaz, doğru konumda ekler ve tek tıkla silinir', async ({ page }) => {
         await page.goto(PAGE);
         await page.click('#tab-kaza');
         await page.fill('#kaza-cadde', 'Bağdat Cad.');
 
         await page.evaluate(() => {
             window.__geoCalls = [];
+            window.__mockAccuracy = 250;
             Object.defineProperty(navigator, 'geolocation', {
                 configurable: true,
                 value: {
-                    getCurrentPosition(success, error, opts) {
+                    getCurrentPosition(success, _error, opts) {
                         window.__geoCalls.push(opts);
-                        if (opts && opts.enableHighAccuracy) {
-                            error({ code: 3, message: 'Timeout' });
-                        } else {
-                            success({ coords: { latitude: 40.9901234, longitude: 29.0294567, accuracy: 14.2 } });
-                        }
+                        success({ coords: { latitude: 40.9901234, longitude: 29.0294567, accuracy: window.__mockAccuracy } });
                     },
                 },
             });
         });
 
+        // 1) 250 m sapmalı konum: tek yüksek doğruluk çağrısı yapılır ve reddedilir
         await page.click('#kaza-btn-gps');
-
         const calls = await page.evaluate(() => window.__geoCalls);
-        expect(calls.length).toBe(2);
+        expect(calls.length).toBe(1);
         expect(calls[0].enableHighAccuracy).toBe(true);
-        expect(calls[1].enableHighAccuracy).toBe(false);
+        await expect(page.locator('#kaza-gps-durum')).toContainText('hassasiyeti yetersiz');
+        await expect(page.locator('#printable-area')).not.toContainText('GPS:');
 
+        // 2) 14.2 m yüksek doğruluklu konum: tutanağa eklenir
+        await page.evaluate(() => { window.__mockAccuracy = 14.2; });
+        await page.click('#kaza-btn-gps');
         await expect(page.locator('#kaza-gps-durum')).toContainText('40.990123, 29.029457');
         await expect(page.locator('#kaza-gps-durum')).toContainText('±14 m');
         await expect(page.locator('#printable-area')).toContainText('GPS: 40.990123, 29.029457');
 
-        // Tek tıkla GPS kaydını kaldır; cadde alanı korunmalı
+        // 3) Tek tıkla GPS kaydını kaldır; cadde alanı korunmalı
         await page.click('#kaza-btn-gps-sil');
         await expect(page.locator('#kaza-gps-durum')).toBeEmpty();
         await expect(page.locator('#printable-area')).not.toContainText('GPS:');

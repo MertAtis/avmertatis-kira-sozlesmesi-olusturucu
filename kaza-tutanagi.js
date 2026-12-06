@@ -332,6 +332,7 @@
             caddeSokak: '',
             adresDetay: '',
             gpsKoordinat: '',
+            gpsHassasiyet: null,
             taniklar: [], // { ad, tel, adres }
             A: bosArac('otomobil'),
             B: bosArac('otomobil'),
@@ -1062,8 +1063,8 @@
                         <input type="text" id="kaza-adres-detay" data-root="adresDetay" value="${esc(state.adresDetay)}" placeholder="Örn: Havuzlu Kavşak çıkışı No: 14 önü">
                     </div>
                 </div>
-                <div id="kaza-gps-durum" class="kaza-muted-note" style="margin-top:8px;">
-                    ${state.gpsKoordinat ? `Konum kaydı: <strong>${esc(state.gpsKoordinat)}</strong>` : ''}
+                <div id="kaza-gps-durum" class="kaza-muted-note" style="margin-top:8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    ${gpsDurumHtml()}
                 </div>
             </div>
 
@@ -1269,6 +1270,19 @@
                     <i class="fa-solid fa-rotate-left"></i> Tutanağı Temizle
                 </button>
             </div>
+        `;
+    }
+
+    function gpsDurumHtml() {
+        if (!state.gpsKoordinat) return '';
+        const hassasiyet = Number.isFinite(state.gpsHassasiyet) && state.gpsHassasiyet > 0
+            ? ` <span style="opacity:0.85;">(±${Math.round(state.gpsHassasiyet)} m)</span>`
+            : '';
+        return `
+            <span>Konum kaydı: <strong>${esc(state.gpsKoordinat)}</strong>${hassasiyet}</span>
+            <button type="button" class="btn btn-shadcn-outline kaza-mini-btn" id="kaza-btn-gps-sil" aria-label="GPS konumunu kaldır">
+                <i class="fa-solid fa-xmark"></i> Kaldır
+            </button>
         `;
     }
 
@@ -1668,6 +1682,16 @@
                 return;
             }
 
+            // GPS koordinatı sil (yalnızca konum kaydını temizler)
+            if (btn.id === 'kaza-btn-gps-sil') {
+                state.gpsKoordinat = '';
+                state.gpsHassasiyet = null;
+                const statusEl = document.getElementById('kaza-gps-durum');
+                if (statusEl) statusEl.innerHTML = '';
+                notifyPreview();
+                return;
+            }
+
             // GPS koordinatı (yalnızca cihaz konum sensörü — ağ isteği yapmaz)
             if (btn.id === 'kaza-btn-gps') {
                 const statusEl = document.getElementById('kaza-gps-durum');
@@ -1675,19 +1699,42 @@
                     if (statusEl) statusEl.textContent = 'Tarayıcı konum özelliğini desteklemiyor.';
                     return;
                 }
+                const yazBasari = (pos) => {
+                    const lat = pos.coords.latitude.toFixed(6);
+                    const lon = pos.coords.longitude.toFixed(6);
+                    state.gpsKoordinat = `${lat}, ${lon}`;
+                    state.gpsHassasiyet = Number.isFinite(pos.coords.accuracy) ? Math.round(pos.coords.accuracy) : null;
+                    if (statusEl) statusEl.innerHTML = gpsDurumHtml();
+                    notifyPreview();
+                };
+                const yazHata = (err) => {
+                    if (!statusEl) return;
+                    if (err && err.code === 1) {
+                        statusEl.textContent = 'Konum izni reddedildi. Tarayıcı ayarlarından konum izni veriniz.';
+                    } else if (err && err.code === 2) {
+                        statusEl.textContent = 'Konum servisi kapalı veya GPS sinyali alınamıyor.';
+                    } else if (err && err.code === 3) {
+                        statusEl.textContent = 'Konum alma zaman aşımına uğradı; açık alanda tekrar deneyiniz.';
+                    } else {
+                        statusEl.textContent = 'Konum alınamadı.';
+                    }
+                };
                 if (statusEl) statusEl.textContent = 'Cihazdan GPS koordinatı alınıyor...';
                 navigator.geolocation.getCurrentPosition(
-                    (pos) => {
-                        const lat = pos.coords.latitude.toFixed(6);
-                        const lon = pos.coords.longitude.toFixed(6);
-                        state.gpsKoordinat = `${lat}, ${lon}`;
-                        if (statusEl) statusEl.innerHTML = `Konum kaydı: <strong>${esc(state.gpsKoordinat)}</strong>`;
-                        notifyPreview();
+                    yazBasari,
+                    (err) => {
+                        if (err && (err.code === 2 || err.code === 3)) {
+                            if (statusEl) statusEl.textContent = 'Yüksek doğruluk zaman aşımına uğradı, standart konum deneniyor...';
+                            navigator.geolocation.getCurrentPosition(
+                                yazBasari,
+                                yazHata,
+                                { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+                            );
+                        } else {
+                            yazHata(err);
+                        }
                     },
-                    () => {
-                        if (statusEl) statusEl.textContent = 'Konum izni verilmedi veya koordinat alınamadı.';
-                    },
-                    { enableHighAccuracy: true, timeout: 8000 }
+                    { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
                 );
                 return;
             }

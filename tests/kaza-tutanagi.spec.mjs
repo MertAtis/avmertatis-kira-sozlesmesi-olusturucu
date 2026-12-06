@@ -243,4 +243,45 @@ test.describe('Kaza Tutanağı Oluşturucu', () => {
         const blankDoc = await PDFDocument.load(blankPdf);
         expect(blankDoc.getPageCount()).toBe(1);
     });
+
+    test('K8: GPS yüksek doğruluk zaman aşımında standart konuma düşer, hassasiyet gösterir ve tek tıkla silinir', async ({ page }) => {
+        await page.goto(PAGE);
+        await page.click('#tab-kaza');
+        await page.fill('#kaza-cadde', 'Bağdat Cad.');
+
+        await page.evaluate(() => {
+            window.__geoCalls = [];
+            Object.defineProperty(navigator, 'geolocation', {
+                configurable: true,
+                value: {
+                    getCurrentPosition(success, error, opts) {
+                        window.__geoCalls.push(opts);
+                        if (opts && opts.enableHighAccuracy) {
+                            error({ code: 3, message: 'Timeout' });
+                        } else {
+                            success({ coords: { latitude: 40.9901234, longitude: 29.0294567, accuracy: 14.2 } });
+                        }
+                    },
+                },
+            });
+        });
+
+        await page.click('#kaza-btn-gps');
+
+        const calls = await page.evaluate(() => window.__geoCalls);
+        expect(calls.length).toBe(2);
+        expect(calls[0].enableHighAccuracy).toBe(true);
+        expect(calls[1].enableHighAccuracy).toBe(false);
+
+        await expect(page.locator('#kaza-gps-durum')).toContainText('40.990123, 29.029457');
+        await expect(page.locator('#kaza-gps-durum')).toContainText('±14 m');
+        await expect(page.locator('#printable-area')).toContainText('GPS: 40.990123, 29.029457');
+
+        // Tek tıkla GPS kaydını kaldır; cadde alanı korunmalı
+        await page.click('#kaza-btn-gps-sil');
+        await expect(page.locator('#kaza-gps-durum')).toBeEmpty();
+        await expect(page.locator('#printable-area')).not.toContainText('GPS:');
+        await expect(page.locator('#kaza-cadde')).toHaveValue('Bağdat Cad.');
+        await expect(page.locator('#printable-area')).toContainText('Bağdat Cad.');
+    });
 });

@@ -138,10 +138,12 @@ test.describe('Kaza Tutanağı Oluşturucu', () => {
             await expect(page.locator(`#printable-area .sbm-kroki-print ${selector}`)).toHaveAttribute('transform', afterTransform);
         }
 
-        // İlk darbe şemasında araç tipi motosiklet seçilince kroki simgesi de güncellenmeli
-        await page.selectOption('select[data-arac-tip="A"]', 'motosiklet');
-        await expect(page.locator('#kaza-kroki-editor-svg [data-kroki-item="aracA"]')).toHaveAttribute('data-arac-tip', 'motosiklet');
-        await expect(page.locator('#printable-area .sbm-kroki-print [data-kroki-item="aracA"]')).toHaveAttribute('data-arac-tip', 'motosiklet');
+        // İlk darbe şemasında araç tipi seçilince kroki simgesi de güncellenmeli (motosiklet, kamyonet, traktör)
+        for (const tip of ['motosiklet', 'kamyonet', 'traktor']) {
+            await page.selectOption('select[data-arac-tip="A"]', tip);
+            await expect(page.locator('#kaza-kroki-editor-svg [data-kroki-item="aracA"]')).toHaveAttribute('data-arac-tip', tip);
+            await expect(page.locator('#printable-area .sbm-kroki-print [data-kroki-item="aracA"]')).toHaveAttribute('data-arac-tip', tip);
+        }
 
         // İlk darbe şemasında Arka noktasına tıkla
         await page.locator('#kaza-darbe-wrap-A .kaza-darbe-hit[data-darbe="arka"]').click();

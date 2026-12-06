@@ -147,7 +147,7 @@
     ];
 
     const EHLIYET_SINIFLARI = ['B', 'B1', 'BE', 'A', 'A1', 'A2', 'M', 'C', 'C1', 'CE', 'D', 'D1', 'DE', 'F', 'G'];
-    const KULLANIM_SEKILLERI = ['Hususi', 'Ticari', 'Kiralık', 'Taksi', 'Minibüs / Otobüs', 'Kamyonet / Kamyon', 'Motosiklet', 'Resmi'];
+    const KULLANIM_SEKILLERI = ['Hususi', 'Ticari', 'Kiralık', 'Taksi', 'Minibüs / Otobüs', 'Kamyonet / Kamyon', 'Motosiklet', 'Traktör', 'Resmi'];
 
     const POLIS_KONTROLLERI = [
         { key: 'ehliyetsiz', label: 'Sürücülerden birinin ehliyeti yok veya kullandığı araç sınıfına yetersiz' },
@@ -407,28 +407,118 @@
     function aracSiluetPath(tip) {
         if (tip === 'motosiklet') {
             return `
-                <rect x="49" y="18" width="22" height="22" rx="8" fill="#fff" stroke="#000" stroke-width="2"/>
-                <path d="M44 45 L76 45 L72 95 L75 128 Q60 144 45 128 L48 95 Z" fill="#fff" stroke="#000" stroke-width="2"/>
-                <line x1="34" y1="42" x2="86" y2="42" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
-                <rect x="52" y="64" width="16" height="34" rx="4" fill="#e5e7eb" stroke="#000" stroke-width="1.2"/>
+                <!-- Ön tekerlek & çamurluk -->
+                <rect x="55" y="14" width="10" height="24" rx="4.5" fill="#111" stroke="#000" stroke-width="1.3"/>
+                <path d="M53 26 Q60 22 67 26 L66 36 L54 36 Z" fill="#fff" stroke="#000" stroke-width="1.3"/>
+                <!-- Ön maşa & yuvarlak far -->
+                <line x1="53" y1="32" x2="53" y2="45" stroke="#000" stroke-width="1.8"/>
+                <line x1="67" y1="32" x2="67" y2="45" stroke="#000" stroke-width="1.8"/>
+                <ellipse cx="60" cy="36" rx="5.5" ry="4" fill="#e5e7eb" stroke="#000" stroke-width="1.3"/>
+                <!-- Kavisli geniş gidon, elcikler & yan aynalar -->
+                <path d="M29 47 Q44 41 60 43 Q76 41 91 47" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"/>
+                <rect x="25" y="45" width="8" height="4" rx="1.8" fill="#000"/>
+                <rect x="87" y="45" width="8" height="4" rx="1.8" fill="#000"/>
+                <line x1="39" y1="43" x2="35" y2="36" stroke="#000" stroke-width="1.2"/>
+                <ellipse cx="34" cy="35" rx="4.5" ry="2.2" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                <line x1="81" y1="43" x2="85" y2="36" stroke="#000" stroke-width="1.2"/>
+                <ellipse cx="86" cy="35" rx="4.5" ry="2.2" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                <!-- Sağ egzoz borusu & susturucu -->
+                <path d="M68 68 L74 88 L74 128" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="71" y="96" width="6" height="32" rx="2.5" fill="#d1d5db" stroke="#000" stroke-width="1.2"/>
+                <!-- Damla formunda yakıt deposu + şasi + sele -->
+                <path d="M47 47 Q60 44 73 47 Q76 62 71 73 L49 73 Q44 62 47 47 Z" fill="#fff" stroke="#000" stroke-width="1.8"/>
+                <circle cx="60" cy="54" r="3" fill="#e5e7eb" stroke="#000" stroke-width="1"/>
+                <path d="M50 73 L70 73 L68 118 Q60 124 52 118 Z" fill="#f3f4f6" stroke="#000" stroke-width="1.6"/>
+                <path d="M52 75 Q60 72 68 75 L66 105 Q60 108 54 105 Z" fill="#e5e7eb" stroke="#000" stroke-width="1.1"/>
+                <!-- Arka lastik & stop lambası -->
+                <rect x="53" y="122" width="14" height="24" rx="5" fill="#111" stroke="#000" stroke-width="1.3"/>
+                <path d="M51 118 Q60 123 69 118 L67 128 L53 128 Z" fill="#fff" stroke="#000" stroke-width="1.3"/>
+                <rect x="55" y="123" width="10" height="3" rx="1" fill="#9ca3af" stroke="#000" stroke-width="0.9"/>
             `;
         }
         if (tip === 'kamyonet') {
             return `
-                <rect x="28" y="18" width="64" height="124" rx="10" fill="#fff" stroke="#000" stroke-width="2"/>
-                <rect x="34" y="28" width="52" height="22" rx="4" fill="#f3f4f6" stroke="#000" stroke-width="1.3"/>
-                <rect x="32" y="62" width="56" height="72" rx="2" fill="#f9fafb" stroke="#000" stroke-width="1.3"/>
-                <line x1="32" y1="56" x2="88" y2="56" stroke="#000" stroke-width="1.5"/>
+                <!-- Tekerlek çıkıntıları -->
+                <rect x="23" y="34" width="5" height="16" rx="1.5" fill="#111"/>
+                <rect x="92" y="34" width="5" height="16" rx="1.5" fill="#111"/>
+                <rect x="22" y="106" width="6" height="24" rx="1.5" fill="#111"/>
+                <rect x="92" y="106" width="6" height="24" rx="1.5" fill="#111"/>
+                <!-- Büyük yan aynalar -->
+                <polyline points="29,34 21,32 21,42 29,40" fill="none" stroke="#000" stroke-width="1.4"/>
+                <rect x="19" y="31" width="3.5" height="11" rx="1" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                <polyline points="91,34 99,32 99,42 91,40" fill="none" stroke="#000" stroke-width="1.4"/>
+                <rect x="97.5" y="31" width="3.5" height="11" rx="1" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                <!-- Ön tampon & farlar -->
+                <path d="M31 18 Q60 15 89 18 L92 54 L28 54 Z" fill="#fff" stroke="#000" stroke-width="1.9"/>
+                <rect x="33" y="17.5" width="11" height="3.5" rx="1" fill="#e5e7eb" stroke="#000" stroke-width="1"/>
+                <rect x="76" y="17.5" width="11" height="3.5" rx="1" fill="#e5e7eb" stroke="#000" stroke-width="1"/>
+                <!-- Geniş kabin ön camı & tavan -->
+                <path d="M33 27 Q60 22 87 27 L85 39 L35 39 Z" fill="#e5e7eb" stroke="#000" stroke-width="1.3"/>
+                <rect x="36" y="40" width="48" height="11" rx="2" fill="#fff" stroke="#000" stroke-width="1"/>
+                <!-- Kabin-kasa arası şasi boşluğu -->
+                <rect x="44" y="54" width="32" height="4.5" fill="#374151" stroke="#000" stroke-width="1"/>
+                <!-- Uzun yük kasası & boyuna nervür çizgileri -->
+                <rect x="26" y="58.5" width="68" height="84" rx="2" fill="#fff" stroke="#000" stroke-width="2"/>
+                <rect x="30" y="62.5" width="60" height="76" fill="#f9fafb" stroke="#000" stroke-width="1.2"/>
+                <line x1="42" y1="62.5" x2="42" y2="138.5" stroke="#9ca3af" stroke-width="1"/>
+                <line x1="54" y1="62.5" x2="54" y2="138.5" stroke="#9ca3af" stroke-width="1"/>
+                <line x1="66" y1="62.5" x2="66" y2="138.5" stroke="#9ca3af" stroke-width="1"/>
+                <line x1="78" y1="62.5" x2="78" y2="138.5" stroke="#9ca3af" stroke-width="1"/>
+                <!-- Arka kapak menteşe çizgileri -->
+                <rect x="36" y="140.5" width="8" height="3" fill="#000"/>
+                <rect x="76" y="140.5" width="8" height="3" fill="#000"/>
+            `;
+        }
+        if (tip === 'traktor') {
+            return `
+                <!-- Ön aks & küçük ince ön tekerlekler -->
+                <line x1="27" y1="37" x2="93" y2="37" stroke="#000" stroke-width="2.4"/>
+                <rect x="24" y="25" width="11" height="24" rx="3" fill="#111" stroke="#000" stroke-width="1.3"/>
+                <line x1="25" y1="30" x2="34" y2="30" stroke="#fff" stroke-width="0.9"/>
+                <line x1="25" y1="37" x2="34" y2="37" stroke="#fff" stroke-width="0.9"/>
+                <line x1="25" y1="44" x2="34" y2="44" stroke="#fff" stroke-width="0.9"/>
+                <rect x="85" y="25" width="11" height="24" rx="3" fill="#111" stroke="#000" stroke-width="1.3"/>
+                <line x1="86" y1="30" x2="95" y2="30" stroke="#fff" stroke-width="0.9"/>
+                <line x1="86" y1="37" x2="95" y2="37" stroke="#fff" stroke-width="0.9"/>
+                <line x1="86" y1="44" x2="95" y2="44" stroke="#fff" stroke-width="0.9"/>
+                <!-- Ön ağırlık / tampon & dar motor kaputu -->
+                <rect x="46" y="17" width="28" height="6" rx="1.5" fill="#d1d5db" stroke="#000" stroke-width="1.4"/>
+                <path d="M47 23 L73 23 L75 74 L45 74 Z" fill="#fff" stroke="#000" stroke-width="1.9"/>
+                <!-- Kaput hava ızgarası & dikey egzoz -->
+                <line x1="51" y1="27" x2="69" y2="27" stroke="#000" stroke-width="1.2"/>
+                <line x1="51" y1="31" x2="69" y2="31" stroke="#000" stroke-width="1.2"/>
+                <line x1="60" y1="35" x2="60" y2="69" stroke="#9ca3af" stroke-width="1.1"/>
+                <circle cx="44" cy="52" r="3.5" fill="#111" stroke="#000" stroke-width="1"/>
+                <!-- Büyük kalın dişli arka tekerlekler -->
+                <rect x="16" y="88" width="21" height="48" rx="4" fill="#111" stroke="#000" stroke-width="1.5"/>
+                <path d="M17 96 L36 93 M17 104 L36 101 M17 112 L36 109 M17 120 L36 117 M17 128 L36 125" stroke="#fff" stroke-width="1.3"/>
+                <rect x="83" y="88" width="21" height="48" rx="4" fill="#111" stroke="#000" stroke-width="1.5"/>
+                <path d="M84 93 L103 96 M84 101 L103 104 M84 109 L103 112 M84 117 L103 120 M84 125 L103 128" stroke="#fff" stroke-width="1.3"/>
+                <!-- Arka çamurluklar & kabin çatısı -->
+                <rect x="33" y="84" width="9" height="46" rx="2" fill="#e5e7eb" stroke="#000" stroke-width="1.3"/>
+                <rect x="78" y="84" width="9" height="46" rx="2" fill="#e5e7eb" stroke="#000" stroke-width="1.3"/>
+                <rect x="40" y="74" width="40" height="52" rx="5" fill="#fff" stroke="#000" stroke-width="2"/>
+                <rect x="44" y="78" width="32" height="12" rx="2" fill="#e5e7eb" stroke="#000" stroke-width="1.2"/>
+                <rect x="44" y="92" width="32" height="30" rx="3" fill="#f9fafb" stroke="#000" stroke-width="1.1"/>
+                <!-- Arka çeki demiri & hidrolik kollar -->
+                <line x1="48" y1="126" x2="46" y2="143" stroke="#000" stroke-width="2.2"/>
+                <line x1="72" y1="126" x2="74" y2="143" stroke="#000" stroke-width="2.2"/>
+                <rect x="56" y="126" width="8" height="16" rx="1.5" fill="#d1d5db" stroke="#000" stroke-width="1.2"/>
             `;
         }
         // otomobil
         return `
             <rect x="28" y="18" width="64" height="124" rx="14" fill="#fff" stroke="#000" stroke-width="2"/>
+            <rect x="33" y="18" width="12" height="4" rx="1.5" fill="#e5e7eb" stroke="#000" stroke-width="1"/>
+            <rect x="75" y="18" width="12" height="4" rx="1.5" fill="#e5e7eb" stroke="#000" stroke-width="1"/>
+            <path d="M35 28 L40 40 M85 28 L80 40" stroke="#9ca3af" stroke-width="1.1"/>
             <path d="M35 42 Q60 35 85 42 L82 62 L38 62 Z" fill="#e5e7eb" stroke="#000" stroke-width="1.2"/>
             <rect x="38" y="64" width="44" height="40" rx="4" fill="#fff" stroke="#000" stroke-width="1.1"/>
             <path d="M38 106 L82 106 L84 124 Q60 128 36 124 Z" fill="#e5e7eb" stroke="#000" stroke-width="1.2"/>
-            <line x1="28" y1="46" x2="22" y2="49" stroke="#000" stroke-width="2"/>
-            <line x1="92" y1="46" x2="98" y2="49" stroke="#000" stroke-width="2"/>
+            <rect x="33" y="137" width="11" height="3.5" rx="1" fill="#d1d5db" stroke="#000" stroke-width="1"/>
+            <rect x="76" y="137" width="11" height="3.5" rx="1" fill="#d1d5db" stroke="#000" stroke-width="1"/>
+            <line x1="28" y1="46" x2="21" y2="49" stroke="#000" stroke-width="2"/>
+            <line x1="92" y1="46" x2="99" y2="49" stroke="#000" stroke-width="2"/>
         `;
     }
 
@@ -459,7 +549,8 @@
                     </marker>
                 </defs>
                 ${aracSiluetPath(arac.aracTipi)}
-                <text x="60" y="88" text-anchor="middle" font-size="13" font-weight="800" fill="#000">${tarafKey}</text>
+                <circle cx="60" cy="84" r="9.5" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                <text x="60" y="88.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#000">${tarafKey}</text>
                 ${noktalar}
             </svg>
         `;
@@ -546,29 +637,84 @@
         let bodyHtml = '';
         if (tip === 'motosiklet') {
             bodyHtml = `
-                ${isSelected ? `<rect class="kaza-secim-cerceve" x="-26" y="-17" width="52" height="34" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 2"/>` : ''}
-                <line x1="12" y1="-13" x2="12" y2="13" stroke="#000" stroke-width="2.4" stroke-linecap="round"/>
-                <rect x="-20" y="-6" width="40" height="12" rx="6" fill="#fff" stroke="#000" stroke-width="1.8"/>
-                <rect x="-12" y="-3.5" width="14" height="7" rx="2.5" fill="#e5e7eb" stroke="#000" stroke-width="1"/>
-                <line x1="20" y1="0" x2="40" y2="0" stroke="#000" stroke-width="1.8" marker-end="url(#kroki-yon-ok)"/>
-                <text x="-5" y="3.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#000">${key}</text>
+                ${isSelected ? `<rect class="kaza-secim-cerceve" x="-30" y="-19" width="60" height="38" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 2"/>` : ''}
+                <!-- Arka & ön lastik -->
+                <rect x="-25" y="-4" width="12" height="8" rx="3" fill="#111" stroke="#000" stroke-width="1"/>
+                <rect x="13" y="-3.5" width="11" height="7" rx="3" fill="#111" stroke="#000" stroke-width="1"/>
+                <!-- Geniş gidon & elcikler + aynalar -->
+                <path d="M9 -14 Q14 -6 12 0 Q14 6 9 14" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="7" y="-16" width="4" height="4" rx="1" fill="#000"/>
+                <rect x="7" y="12" width="4" height="4" rx="1" fill="#000"/>
+                <!-- Sağ egzoz -->
+                <rect x="-22" y="5" width="15" height="3.2" rx="1.2" fill="#d1d5db" stroke="#000" stroke-width="0.9"/>
+                <!-- Damla depo + sele gövdesi -->
+                <path d="M-16 -5 L11 -5 Q16 0 11 5 L-16 5 Q-20 0 -16 -5 Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+                <ellipse cx="15" cy="0" rx="2.5" ry="3.2" fill="#e5e7eb" stroke="#000" stroke-width="1"/>
+                <line x1="24" y1="0" x2="43" y2="0" stroke="#000" stroke-width="1.8" marker-end="url(#kroki-yon-ok)"/>
+                <circle cx="-3" cy="0" r="6.5" fill="#fff" stroke="#000" stroke-width="1"/>
+                <text x="-3" y="3.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#000">${key}</text>
             `;
         } else if (tip === 'kamyonet') {
             bodyHtml = `
-                ${isSelected ? `<rect class="kaza-secim-cerceve" x="-34" y="-20" width="68" height="40" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 2"/>` : ''}
-                <rect x="-29" y="-14" width="58" height="28" rx="4" fill="#fff" stroke="#000" stroke-width="1.8"/>
-                <rect x="-26" y="-11" width="32" height="22" rx="2" fill="#f8fafc" stroke="#000" stroke-width="1.1"/>
-                <rect x="10" y="-10" width="12" height="20" rx="2" fill="#e5e7eb" stroke="#000" stroke-width="1"/>
-                <line x1="29" y1="0" x2="48" y2="0" stroke="#000" stroke-width="1.8" marker-end="url(#kroki-yon-ok)"/>
-                <text x="-10" y="4.5" text-anchor="middle" font-size="13" font-weight="800" fill="#000">${key}</text>
+                ${isSelected ? `<rect class="kaza-secim-cerceve" x="-37" y="-21" width="74" height="42" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 2"/>` : ''}
+                <!-- Tekerlekler & yan aynalar -->
+                <rect x="-26" y="-16" width="11" height="3" fill="#111"/>
+                <rect x="-26" y="13" width="11" height="3" fill="#111"/>
+                <rect x="13" y="-16" width="9" height="3" fill="#111"/>
+                <rect x="13" y="13" width="9" height="3" fill="#111"/>
+                <rect x="18" y="-17.5" width="5" height="2.5" rx="0.8" fill="#fff" stroke="#000" stroke-width="1"/>
+                <rect x="18" y="15" width="5" height="2.5" rx="0.8" fill="#fff" stroke="#000" stroke-width="1"/>
+                <!-- Uzun kasa + şasi boşluğu + sürücü kabini -->
+                <rect x="-32" y="-13.5" width="40" height="27" rx="2" fill="#fff" stroke="#000" stroke-width="1.8"/>
+                <line x1="-29" y1="-7" x2="5" y2="-7" stroke="#9ca3af" stroke-width="0.9"/>
+                <line x1="-29" y1="0" x2="5" y2="0" stroke="#9ca3af" stroke-width="0.9"/>
+                <line x1="-29" y1="7" x2="5" y2="7" stroke="#9ca3af" stroke-width="0.9"/>
+                <rect x="8" y="-7" width="3" height="14" fill="#374151" stroke="#000" stroke-width="0.8"/>
+                <path d="M11 -13 L29 -12 Q32 0 29 12 L11 13 Z" fill="#fff" stroke="#000" stroke-width="1.8"/>
+                <path d="M21 -10.5 Q27 -6 27 0 Q27 6 21 10.5 L18 10.5 L18 -10.5 Z" fill="#e5e7eb" stroke="#000" stroke-width="1"/>
+                <line x1="31" y1="0" x2="50" y2="0" stroke="#000" stroke-width="1.8" marker-end="url(#kroki-yon-ok)"/>
+                <circle cx="-12" cy="0" r="8" fill="#fff" stroke="#000" stroke-width="1.1"/>
+                <text x="-12" y="4" text-anchor="middle" font-size="11.5" font-weight="800" fill="#000">${key}</text>
+            `;
+        } else if (tip === 'traktor') {
+            bodyHtml = `
+                ${isSelected ? `<rect class="kaza-secim-cerceve" x="-34" y="-23" width="68" height="46" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 2"/>` : ''}
+                <!-- Büyük kalın dişli arka tekerlekler -->
+                <rect x="-26" y="-20" width="22" height="9" rx="2.5" fill="#111" stroke="#000" stroke-width="1.2"/>
+                <line x1="-22" y1="-20" x2="-20" y2="-11" stroke="#fff" stroke-width="1.1"/>
+                <line x1="-15" y1="-20" x2="-13" y2="-11" stroke="#fff" stroke-width="1.1"/>
+                <line x1="-8" y1="-20" x2="-6" y2="-11" stroke="#fff" stroke-width="1.1"/>
+                <rect x="-26" y="11" width="22" height="9" rx="2.5" fill="#111" stroke="#000" stroke-width="1.2"/>
+                <line x1="-22" y1="11" x2="-20" y2="20" stroke="#fff" stroke-width="1.1"/>
+                <line x1="-15" y1="11" x2="-13" y2="20" stroke="#fff" stroke-width="1.1"/>
+                <line x1="-8" y1="11" x2="-6" y2="20" stroke="#fff" stroke-width="1.1"/>
+                <!-- Küçük ön tekerlekler & ön aks -->
+                <line x1="17" y1="-16" x2="17" y2="16" stroke="#000" stroke-width="1.8"/>
+                <rect x="11" y="-17" width="12" height="5.5" rx="1.8" fill="#111" stroke="#000" stroke-width="1"/>
+                <rect x="11" y="11.5" width="12" height="5.5" rx="1.8" fill="#111" stroke="#000" stroke-width="1"/>
+                <!-- Arka çeki kolları -->
+                <line x1="-23" y1="-6" x2="-31" y2="-7" stroke="#000" stroke-width="1.8"/>
+                <line x1="-23" y1="6" x2="-31" y2="7" stroke="#000" stroke-width="1.8"/>
+                <!-- Kabin & dar motor kaputu -->
+                <rect x="-23" y="-12" width="22" height="24" rx="3" fill="#fff" stroke="#000" stroke-width="1.8"/>
+                <rect x="-1" y="-7.5" width="27" height="15" rx="2" fill="#fff" stroke="#000" stroke-width="1.7"/>
+                <circle cx="9" cy="-9" r="2.2" fill="#111"/>
+                <rect x="25" y="-5.5" width="3" height="11" rx="1" fill="#d1d5db" stroke="#000" stroke-width="1"/>
+                <line x1="28" y1="0" x2="47" y2="0" stroke="#000" stroke-width="1.8" marker-end="url(#kroki-yon-ok)"/>
+                <circle cx="-12" cy="0" r="7.5" fill="#fff" stroke="#000" stroke-width="1"/>
+                <text x="-12" y="3.8" text-anchor="middle" font-size="11" font-weight="800" fill="#000">${key}</text>
             `;
         } else {
             bodyHtml = `
                 ${isSelected ? `<rect class="kaza-secim-cerceve" x="-32" y="-19" width="64" height="38" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 2"/>` : ''}
-                <rect x="-26" y="-13" width="52" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="1.8"/>
-                <rect x="6" y="-10" width="12" height="20" rx="2" fill="#e5e7eb" stroke="#000" stroke-width="1"/>
+                <line x1="12" y1="-13" x2="10" y2="-16.5" stroke="#000" stroke-width="1.5"/>
+                <line x1="12" y1="13" x2="10" y2="16.5" stroke="#000" stroke-width="1.5"/>
+                <rect x="-26" y="-13" width="52" height="26" rx="6" fill="#fff" stroke="#000" stroke-width="1.8"/>
+                <path d="M5 -10.5 Q14 -7 14 0 Q14 7 5 10.5 Z" fill="#e5e7eb" stroke="#000" stroke-width="1"/>
+                <rect x="-16" y="-9.5" width="18" height="19" rx="2" fill="#fff" stroke="#000" stroke-width="0.9"/>
+                <path d="M-23 -10 L-18 -9 L-18 9 L-23 10 Z" fill="#e5e7eb" stroke="#000" stroke-width="0.9"/>
                 <line x1="26" y1="0" x2="46" y2="0" stroke="#000" stroke-width="1.8" marker-end="url(#kroki-yon-ok)"/>
-                <text x="-6" y="4.5" text-anchor="middle" font-size="13" font-weight="800" fill="#000">${key}</text>
+                <text x="-7" y="4.2" text-anchor="middle" font-size="12" font-weight="800" fill="#000">${key}</text>
             `;
         }
         return `
@@ -577,7 +723,7 @@
                data-kroki-item="arac${key}"
                data-arac-tip="${esc(tip)}"
                style="${interactive ? 'cursor: grab;' : ''}">
-                ${interactive ? '<rect x="-34" y="-22" width="68" height="44" fill="transparent"/>' : ''}
+                ${interactive ? '<rect x="-36" y="-23" width="72" height="46" fill="transparent"/>' : ''}
                 ${bodyHtml}
             </g>
         `;
@@ -1007,8 +1153,9 @@
                                 <strong>Araç ${key}</strong>
                                 <select data-arac-tip="${key}" aria-label="Araç ${key} tipi">
                                     <option value="otomobil" ${state[key].aracTipi === 'otomobil' ? 'selected' : ''}>Otomobil</option>
-                                    <option value="kamyonet" ${state[key].aracTipi === 'kamyonet' ? 'selected' : ''}>Kamyonet</option>
+                                    <option value="kamyonet" ${state[key].aracTipi === 'kamyonet' ? 'selected' : ''}>Kamyon / Kamyonet</option>
                                     <option value="motosiklet" ${state[key].aracTipi === 'motosiklet' ? 'selected' : ''}>Motosiklet</option>
+                                    <option value="traktor" ${state[key].aracTipi === 'traktor' ? 'selected' : ''}>Traktör</option>
                                 </select>
                             </div>
                             <div id="kaza-darbe-wrap-${key}">${renderDarbeSvg(key, true)}</div>

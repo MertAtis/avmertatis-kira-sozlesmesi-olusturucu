@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
     <style>
         :root {
+            color-scheme: light;
             --background: #d1d8e0;
             --foreground: #000000;
             --card: #ffffff;
@@ -50,6 +51,7 @@
         }
 
         [data-theme="dark"] {
+            color-scheme: dark;
             --background: #0d1117;
             --foreground: #f0f6fc;
             --card: #1c2128;
@@ -236,11 +238,11 @@
         }
 
         .tab-btn, .veraset-btn {
-            padding: 8px 18px;
+            padding: 8px 13px;
             border-radius: calc(var(--radius) - 2px);
             font-family: inherit;
             font-weight: 600;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             line-height: 1.25;
             color: #1e293b;
             background: transparent;
@@ -293,6 +295,7 @@
             gap: 24px;
             align-items: start;
         }
+        .app-grid > * { min-width: 0; }
 
         .app-grid.is-single-col {
             grid-template-columns: 1fr;
@@ -694,6 +697,22 @@
             .preview-inspector.is-mobile-open {
                 display: block !important;
                 position: static;
+                max-width: 100%;
+                overflow: hidden;
+            }
+            .kaza-mini-btn {
+                width: auto !important;
+                min-height: 34px !important;
+                padding: 6px 10px !important;
+                font-size: 0.78rem !important;
+            }
+            .paper-minimal.is-kaza-sheet {
+                padding: 10px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .paper-minimal.is-kaza-sheet .sbm-sheet {
+                min-width: 560px;
             }
         }
 
@@ -1199,7 +1218,16 @@
         }
 
         /* Resmi SBM A4 Önizleme & Baskı Sayfası (%100 siyah-beyaz) */
-        .paper-minimal.is-kaza-sheet { padding: 18px; font-size: 10px; line-height: 1.25; color: #000; background: #fff; }
+        .paper-minimal.is-kaza-sheet {
+            padding: 14px;
+            font-size: 9.5px;
+            line-height: 1.25;
+            color: #000;
+            background: #fff;
+            overflow-x: auto;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
         .sbm-sheet { width: 100%; color: #000; font-family: Arial, Helvetica, sans-serif; }
         .sbm-header { border: 1.5px solid #000; padding: 5px 8px; text-align: center; margin-bottom: 4px; }
         .sbm-title { font-size: 13px; font-weight: 800; letter-spacing: 0.04em; }
@@ -1330,12 +1358,10 @@
         <div class="brand">
             <div class="brand-icon"><i class="fa-solid fa-scale-balanced"></i></div>
             <div>
-                <div class="brand-title">Kira Sözleşmesi, Tahliye Taahhüdü & Alındı Makbuzları</div>
+                <div class="brand-title">Hukuki Belge, Kaza Tutanağı & PDF Araçları</div>
                 <div class="brand-sub">
                     <span>Av. Mert Atış tarafından tasarlanıp yayına alınmıştır</span> <span class="brand-sep" aria-hidden="true">•</span>
-                    <a href="https://x.com/baddestwolf_" target="_blank" rel="noopener noreferrer" style="color: var(--brand-link-color); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--brand-link-color); padding-bottom: 1px;">
-                        <i class="fa-brands fa-x-twitter"></i> X (@baddestwolf_)
-                    </a>
+                    <a href="https://x.com/baddestwolf_" target="_blank" rel="noopener noreferrer" style="color: var(--brand-link-color); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; border-bottom: 1px solid var(--brand-link-color); padding-bottom: 1px;"><i class="fa-brands fa-x-twitter"></i><span>X (@baddestwolf_)</span></a>
                 </div>
             </div>
         </div>
@@ -1632,7 +1658,7 @@
                     <div class="form-grid">
                         <div class="form-group full">
                             <label>Kiralanan Taşınmazın Açık Adresi</label>
-                            <input type="text" id="anahtar-address" placeholder="Örn: Örnek Mah. Adalet Cad. No:15 D:4 Çankaya/ANKARA">
+                            <input type="text" id="anahtar-address" placeholder="Örn: Örnek Mah. Adalet Cad. No:15 Çankaya">
                         </div>
                         <div class="form-group">
                             <label>Kiracı Adı Soyadı</label>
@@ -1826,7 +1852,7 @@
                         </div>
                         <div class="form-group">
                             <label>Taşınmaz Ticareti Yetki Belgesi No / VKN (İsteğe bağlı)</label>
-                            <input type="text" id="makbuz-emlak-yetki" placeholder="Örn: Yetki Belge No: 3400000 veya VKN">
+                            <input type="text" id="makbuz-emlak-yetki" placeholder="Örn: Yetki No: 3400000 / VKN">
                         </div>
                         <div class="form-group full">
                             <label>İletişim / Ofis Adresi</label>
@@ -2558,7 +2584,7 @@
                             <strong>2)</strong> Kiracı taşınmaz içerisinde kendisine ait hiçbir eşyasının kalmadığını açıkça beyan ve taahhüt eder.
                         </p>
                         <p style="margin-bottom: 16px;">
-                            <strong>3)</strong> Kiraya verenin; kiracının taşınmazda oturduğu süre içerisindeki birikmiş kira, aidat, ödenmemiş faturalar gibi borçlarından kaynaklanabilecek alacakları baki kalmak ve fazlaya dair tüm hakları saklı kalmak kaydı ile taşınmazın anahtarı kirayan veren(yahut temsilcisi) <b>${esc(landlordName)}</b> 'a teslim edilmiştir.
+                            <strong>3)</strong> Kiraya verenin; kiracının taşınmazda oturduğu süre içerisindeki birikmiş kira, aidat, ödenmemiş faturalar gibi borçlarından kaynaklanabilecek alacakları baki kalmak ve fazlaya dair tüm hakları saklı kalmak kaydı ile taşınmazın anahtarı kiraya veren (yahut temsilcisi) <b>${esc(landlordName)}</b> 'a teslim edilmiştir.
                         </p>
                     </div>
 

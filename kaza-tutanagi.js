@@ -893,24 +893,6 @@
                 </div>
             </div>
 
-            <div class="nested-group" id="kaza-${key}-yesilkart-box" style="display: ${d.yabanciPlaka || d.yesilKartVar ? 'block' : 'none'};">
-                <div class="kaza-subhead" style="margin-top:0;"><i class="fa-solid fa-earth-europe"></i> 8. Yeşil Kart (Green Card) Bilgileri</div>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="kaza-${key}-yesilKartNo">Yeşil Kart Belge No</label>
-                        <input type="text" id="kaza-${key}-yesilKartNo" data-bind="${key}.yesilKartNo" value="${esc(d.yesilKartNo)}" placeholder="Belge No">
-                    </div>
-                    <div class="form-group">
-                        <label for="kaza-${key}-yesilKartUlke">Ülke</label>
-                        <input type="text" id="kaza-${key}-yesilKartUlke" data-bind="${key}.yesilKartUlke" value="${esc(d.yesilKartUlke)}" placeholder="Örn: DE / Almanya">
-                    </div>
-                    <div class="form-group">
-                        <label for="kaza-${key}-yesilKartGecerlilik">Geçerlilik Tarihi</label>
-                        <input type="text" id="kaza-${key}-yesilKartGecerlilik" data-bind="${key}.yesilKartGecerlilik" value="${esc(d.yesilKartGecerlilik)}" placeholder="GG.AA.YYYY">
-                    </div>
-                </div>
-            </div>
-
             <div class="kaza-subhead" style="justify-content: space-between;">
                 <span><i class="fa-solid fa-shield-halved"></i> 6. Trafik Sigortası Poliçe Bilgileri (Araç ${key})</span>
                 <button type="button" class="btn btn-shadcn-outline kaza-mini-btn" data-action="sigortali-kopyala" data-taraf="${key}">
@@ -952,6 +934,24 @@
                 </div>
             </div>
             <div id="kaza-${key}-vade-warn">${vadeMsg ? `<div class="kaza-alert-warn"><i class="fa-solid fa-triangle-exclamation"></i> ${esc(vadeMsg)}</div>` : ''}</div>
+
+            <div class="nested-group" id="kaza-${key}-yesilkart-box" style="display: ${d.yabanciPlaka || d.yesilKartVar ? 'block' : 'none'};">
+                <div class="kaza-subhead" style="margin-top:0;"><i class="fa-solid fa-earth-europe"></i> 8. Yeşil Kart (Green Card) Bilgileri</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="kaza-${key}-yesilKartNo">Yeşil Kart Belge No</label>
+                        <input type="text" id="kaza-${key}-yesilKartNo" data-bind="${key}.yesilKartNo" value="${esc(d.yesilKartNo)}" placeholder="Belge No">
+                    </div>
+                    <div class="form-group">
+                        <label for="kaza-${key}-yesilKartUlke">Ülke</label>
+                        <input type="text" id="kaza-${key}-yesilKartUlke" data-bind="${key}.yesilKartUlke" value="${esc(d.yesilKartUlke)}" placeholder="Örn: DE / Almanya">
+                    </div>
+                    <div class="form-group">
+                        <label for="kaza-${key}-yesilKartGecerlilik">Geçerlilik Tarihi</label>
+                        <input type="text" id="kaza-${key}-yesilKartGecerlilik" data-bind="${key}.yesilKartGecerlilik" value="${esc(d.yesilKartGecerlilik)}" placeholder="GG.AA.YYYY">
+                    </div>
+                </div>
+            </div>
         </div>
         `;
     }

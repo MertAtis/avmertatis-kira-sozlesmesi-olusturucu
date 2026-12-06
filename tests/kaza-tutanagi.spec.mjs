@@ -164,6 +164,10 @@ test.describe('Kaza Tutanağı Oluşturucu', () => {
         await page.click('#mobile-preview-toggle');
         await expect(page.locator('.preview-inspector')).toBeVisible();
         await expect(page.locator('#printable-area')).toContainText('MADDİ HASARLI TRAFİK KAZASI TESPİT TUTANAĞI');
+        const overflowWithPreview = await page.evaluate(
+            () => document.documentElement.scrollWidth > window.innerWidth
+        );
+        expect(overflowWithPreview).toBe(false);
         await page.click('#mobile-preview-toggle');
         await expect(page.locator('.preview-inspector')).toBeHidden();
     });

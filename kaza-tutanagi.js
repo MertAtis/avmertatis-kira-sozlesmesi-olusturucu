@@ -1883,7 +1883,23 @@
     }
 
     function renderBosKrokiSvg() {
-        return `<svg viewBox="0 0 400 240" class="kaza-kroki-svg" aria-label="Boş çarpışma yeri ve anı krokisi"><rect x="0" y="0" width="400" height="240" fill="#fff"/></svg>`;
+        const lines = [];
+        for (let x = 20; x < 400; x += 20) {
+            lines.push(`<line x1="${x}" y1="0" x2="${x}" y2="240" stroke="#e2e8f0" stroke-width="0.7"/>`);
+        }
+        for (let y = 20; y < 240; y += 20) {
+            lines.push(`<line x1="0" y1="${y}" x2="400" y2="${y}" stroke="#e2e8f0" stroke-width="0.7"/>`);
+        }
+        return `<svg viewBox="0 0 400 240" preserveAspectRatio="none" class="kaza-kroki-svg is-bos-kroki" aria-label="Boş çarpışma yeri ve anı krokisi">
+            <rect x="0" y="0" width="400" height="240" fill="#fff"/>
+            ${lines.join('')}
+            <g transform="translate(376,22)" stroke="#64748b" fill="#64748b">
+                <line x1="0" y1="10" x2="0" y2="-10" stroke-width="1.2"/>
+                <polygon points="0,-13 -3,-7 3,-7"/>
+                <text x="0" y="20" text-anchor="middle" font-size="8" font-weight="700" stroke="none">K</text>
+            </g>
+            <text x="8" y="232" font-size="8.2" fill="#64748b" font-family="Arial, sans-serif">Yolları, şeritleri, yön oklarını (→) ve A / B araçlarını çiziniz</text>
+        </svg>`;
     }
 
     function bosSatir(label) {
@@ -1898,12 +1914,13 @@
                 <div class="sbm-box">
                     <div class="sbm-box-head">4. Sürücü Bilgileri</div>
                     ${bosSatir('Adı Soyadı:')}
-                    ${bosSatir('T.C. Kimlik / Pasaport:')}
+                    ${bosSatir('TCKN / Pasaport:')}
                     ${bosSatir('Ehliyet No / Sınıf:')}
                     ${bosSatir('Alındığı Yer:')}
                     ${bosSatir('Adres:')}
                     <span class="sbm-extra-line"></span>
-                    ${bosSatir('Cep Tel / E-posta:')}
+                    ${bosSatir('Cep Tel:')}
+                    ${bosSatir('E-posta:')}
                 </div>
                 <div class="sbm-box">
                     <div class="sbm-box-head">5. Araç Bilgileri</div>
@@ -1919,7 +1936,7 @@
                     ${bosSatir('Sigorta Şirketi:')}
                     ${bosSatir('Acente / Poliçe No:')}
                     ${bosSatir('TRAMER Belge No:')}
-                    ${bosSatir('Başlangıç - Bitiş:')}
+                    <div class="sbm-fill-row"><span>Başlangıç / Bitiş:</span><span class="sbm-fill-line"></span><span class="sbm-hiz-unit">-</span><span class="sbm-fill-line"></span></div>
                 </div>
                 <div class="sbm-box">
                     <div class="sbm-box-head">8. Yeşil Kart (Yabancı Araç İse)</div>
@@ -2020,13 +2037,13 @@
                         <td style="width: 44%;">
                             <div class="sbm-box-head">2. Kaza Yeri</div>
                             ${isBos
-                                ? `${bosSatir('İl / İlçe:')}${bosSatir('Mah. / Cadde / Sokak:')}`
+                                ? `${bosSatir('İl / İlçe:')}${bosSatir('Mah. / Cad. / Sok.:')}<span class="sbm-extra-line"></span>`
                                 : `<div class="sbm-val">${yerParcalari.length ? yerParcalari.join(' · ') : 'İl / İlçe / Mahalle / Cadde ve Sokak: …………………………………………………'}</div>`}
                         </td>
                         <td style="width: 34%;">
                             <div class="sbm-box-head">3. Görgü Tanıkları (Adı, Adresi, Tel)</div>
                             ${isBos
-                                ? `${bosSatir('1)')}${bosSatir('2)')}`
+                                ? `${bosSatir('1)')}${bosSatir('2)')}<span class="sbm-extra-line"></span>`
                                 : `<div class="sbm-val">${tanikMetni}</div>`}
                         </td>
                     </tr>
@@ -2037,31 +2054,38 @@
                     <tr>
                         <td class="sbm-col-side">${aracSutunHtml('A', s, isBos)}</td>
                         <td class="sbm-col-mid">
-                            <div class="sbm-box-head" style="text-align:center;">7. Uygun Kutulara (X) İşareti Koyunuz</div>
-                            <table class="sbm-ihlal-table">
-                                <thead>
-                                    <tr>
-                                        <th style="width:18px;">A</th>
-                                        <th>Kaza Faktörleri / İhlaller</th>
-                                        <th style="width:18px;">B</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${IHLAL_MADDELERI.map((m) => {
-                                        const r = s.ihlaller[String(m.id)] || {};
-                                        return `
-                                            <tr>
-                                                <td class="sbm-x">${r.A ? 'X' : ''}</td>
-                                                <td>${m.id}. ${esc(m.text)}</td>
-                                                <td class="sbm-x">${r.B ? 'X' : ''}</td>
-                                            </tr>
-                                        `;
-                                    }).join('')}
-                                </tbody>
-                            </table>
-                            <div class="sbm-hiz-satir">
-                                <span><strong>A Hız/Fren:</strong> ${hizText(s.A)}</span>
-                                <span><strong>B Hız/Fren:</strong> ${hizText(s.B)}</span>
+                            <div class="sbm-mid-wrap">
+                                <div class="sbm-box-head" style="text-align:center;">7. Uygun Kutulara (X) İşareti Koyunuz</div>
+                                <table class="sbm-ihlal-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:22px;">A</th>
+                                            <th>Kaza Faktörleri / İhlaller</th>
+                                            <th style="width:22px;">B</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${IHLAL_MADDELERI.map((m) => {
+                                            const r = s.ihlaller[String(m.id)] || {};
+                                            return `
+                                                <tr>
+                                                    <td class="sbm-x">${r.A ? 'X' : ''}</td>
+                                                    <td>${m.id}. ${esc(m.text)}</td>
+                                                    <td class="sbm-x">${r.B ? 'X' : ''}</td>
+                                                </tr>
+                                            `;
+                                        }).join('')}
+                                    </tbody>
+                                </table>
+                                <div class="sbm-hiz-satir">
+                                    ${isBos ? `
+                                        <div class="sbm-fill-row sbm-hiz-row"><span>A Hız/Fren:</span><span class="sbm-fill-line"></span><span class="sbm-hiz-unit">km/s /</span><span class="sbm-fill-line sbm-fill-line-short"></span><span class="sbm-hiz-unit">m</span></div>
+                                        <div class="sbm-fill-row sbm-hiz-row"><span>B Hız/Fren:</span><span class="sbm-fill-line"></span><span class="sbm-hiz-unit">km/s /</span><span class="sbm-fill-line sbm-fill-line-short"></span><span class="sbm-hiz-unit">m</span></div>
+                                    ` : `
+                                        <div class="sbm-hiz-row"><strong>A Hız/Fren:</strong> <span>${hizText(s.A)}</span></div>
+                                        <div class="sbm-hiz-row"><strong>B Hız/Fren:</strong> <span>${hizText(s.B)}</span></div>
+                                    `}
+                                </div>
                             </div>
                         </td>
                         <td class="sbm-col-side">${aracSutunHtml('B', s, isBos)}</td>
@@ -2076,9 +2100,11 @@
                             <div class="sbm-darbe-print">${renderDarbeSvg('A', false, s)}</div>
                             <div class="sbm-darbe-text">${s.A.darbeler.length ? esc(darbeOzetMetni('A')) : 'Ok (→) ile gösteriniz'}</div>
                         </td>
-                        <td style="width: 58%; vertical-align: top;">
-                            <div class="sbm-box-head">10. Çarpışma Yerinin ve Anının Taslağı (Kroki)</div>
-                            <div class="sbm-kroki-print">${isBos ? renderBosKrokiSvg() : renderKrokiSvg(false)}</div>
+                        <td style="width: 58%; vertical-align: top;" class="sbm-kroki-cell">
+                            <div class="sbm-kroki-wrap">
+                                <div class="sbm-box-head">10. Çarpışma Yerinin ve Anının Taslağı (Kroki)</div>
+                                <div class="sbm-kroki-print">${isBos ? renderBosKrokiSvg() : renderKrokiSvg(false)}</div>
+                            </div>
                         </td>
                         <td style="width: 21%; vertical-align: top;">
                             <div class="sbm-box-head">9. İlk Darbe Aldığı Yer (B)</div>

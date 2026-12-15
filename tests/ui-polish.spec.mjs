@@ -58,25 +58,59 @@ test.describe('arayüz ve erişilebilirlik iyileştirmeleri', () => {
         }
     });
 
-    test('Uİ3: Araçlar ve Veraset kutuları masaüstünde eşit yükseklikte, mobilde tam genişlikte', async ({ page, isMobile }) => {
+    test('Uİ3: PDF Araçları ve Veraset tek "Araçlar" kutusunda; mobilde tam genişlikte', async ({ page, isMobile }) => {
         if (!isMobile) {
             await page.setViewportSize({ width: 1280, height: 800 });
             await page.goto(PAGE);
             const toolsBox = await page.locator('#tab-group-tools .tab-container').boundingBox();
-            const verasetBox = await page.locator('#tab-group-veraset .tab-container').boundingBox();
-            expect(Math.abs(toolsBox.height - verasetBox.height)).toBeLessThanOrEqual(2);
+            const verasetBox = await page.locator('#tab-group-veraset').boundingBox();
+            // Veraset, Araçlar kutusunun İÇİNDE kalır; dışına taşmaz.
+            expect(verasetBox.x).toBeGreaterThanOrEqual(toolsBox.x);
+            expect(verasetBox.x + verasetBox.width).toBeLessThanOrEqual(toolsBox.x + toolsBox.width + 1);
         }
 
         await page.setViewportSize({ width: 390, height: 844 });
         await page.goto(PAGE);
         const toolsMobile = await page.locator('#tab-group-tools .tab-container').boundingBox();
-        const verasetMobile = await page.locator('#tab-group-veraset .tab-container').boundingBox();
+        const verasetMobile = await page.locator('#tab-group-veraset').boundingBox();
         expect(toolsMobile.width).toBeGreaterThanOrEqual(340);
-        expect(verasetMobile.width).toBeGreaterThanOrEqual(340);
+        expect(verasetMobile.width).toBeLessThanOrEqual(toolsMobile.width);
+        expect(verasetMobile.width).toBeGreaterThanOrEqual(300);
         const hasHorizontalOverflow = await page.evaluate(
             () => document.documentElement.scrollWidth > window.innerWidth
         );
         expect(hasHorizontalOverflow).toBe(false);
+    });
+
+    test('Uİ6: ana içerik landmark\'ı, ilişkilendirilmiş form etiketleri ve kompakt İnternetsiz İndir', async ({ page, isMobile }) => {
+        await page.setViewportSize({ width: 1280, height: 800 });
+        await page.goto(PAGE);
+
+        await expect(page.locator('main#ana-icerik')).toBeVisible();
+        await expect(page).toHaveTitle(/Kaza Tutanağı/);
+
+        // Görünür etiketi olup `for` bağı olmayan alanlar erişilebilir ad alır.
+        await expect(page.locator('#kira-start-date')).toHaveAttribute('aria-label', 'Sözleşme Başlangıç Tarihi');
+        await expect(page.locator('#kira-tenant-name')).toHaveAttribute('aria-label', 'Kiracı Adı Soyadı');
+
+        const unlabeled = await page.evaluate(() => [...document.querySelectorAll('main input:not([type="hidden"]):not([type="file"]), main select, main textarea')]
+            .filter((el) => !(el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || (el.labels && el.labels.length) || el.closest('label')))
+            .map((el) => el.id || el.name || el.outerHTML.slice(0, 60)));
+        expect(unlabeled).toEqual([]);
+
+        // İnternetsiz İndir çipi: mobilde tam genişlik bar değil, küçük kalır.
+        await page.setViewportSize({ width: 390, height: 844 });
+        const box = await page.locator('#btn-tek-dosya').boundingBox();
+        expect(box).not.toBeNull();
+        expect(box.width).toBeLessThan(200);
+        expect(box.height).toBeLessThan(42);
+    });
+
+    test('Uİ7: robots.txt yayında ve arama motorlarına açık', async () => {
+        const { readFileSync } = await import('node:fs');
+        const robots = readFileSync(join(REPO, 'robots.txt'), 'utf8');
+        expect(robots).toMatch(/User-agent:\s*\*/);
+        expect(robots).toMatch(/Allow:\s*\//);
     });
 
     test('Uİ4: Sekme aria-selected durumu ve Kira Sözleşmesi metin düzeltmeleri', async ({ page }) => {

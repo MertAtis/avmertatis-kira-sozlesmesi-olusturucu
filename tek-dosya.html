@@ -5,12 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'none'; img-src 'self' data: blob:; frame-src 'self' blob:; worker-src 'self' blob:;">
-    <title>Hukuki Kira Sözleşmesi, Tahliye Taahhüdü & Alındı Makbuzu - Shadcn Edition</title>
-    <meta name="description" content="%100 çevrimdışı, KVKK ve meslek sırrı uyumlu hukuki kira sözleşmesi, tahliye taahhüdü, anahtar teslim tutanağı, alındı makbuzu ve tarayıcı tabanlı PDF araçları.">
+    <title>Hukuki Belge, Kaza Tutanağı & PDF Araçları - Shadcn Edition</title>
+    <meta name="description" content="%100 çevrimdışı, KVKK ve meslek sırrı uyumlu hukuki belge oluşturucu: kira sözleşmesi, tahliye taahhüdü, anahtar teslim tutanağı, alındı makbuzu, SBM kaza tespit tutanağı ve tarayıcı tabanlı PDF araçları.">
     <meta name="theme-color" content="#0f172a">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Hukuki Kira Sözleşmesi, Tahliye Taahhüdü, Alındı Makbuzu & PDF Araçları">
-    <meta property="og:description" content="%100 çevrimdışı ve tarayıcı tabanlı hukuki belge oluşturucu ile PDF birleştirme, düzenleme, küçültme araçları.">
+    <meta property="og:title" content="Hukuki Belge, Kaza Tutanağı, Veraset Beyanname & PDF Araçları">
+    <meta property="og:description" content="%100 çevrimdışı ve tarayıcı tabanlı hukuki belge oluşturucu, SBM kaza tespit tutanağı ile PDF birleştirme, düzenleme, küçültme araçları.">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34' fill='%23ffffff'%3E%E2%9A%96%3C/text%3E%3C/svg%3E">
     <!-- Yazı tipi ve ikonlar DEPO İÇİNDEN gelir: sayfa hiçbir dış servise
          istek yapmaz. Bkz. tests/sync-vendor.mjs -->
@@ -476,9 +476,42 @@
             padding-left: 2px;
         }
         .tab-row .tab-container { margin-bottom: 0; }
-        .tab-container-tools { border-style: dashed; }
+        .tab-container-tools { flex-wrap: wrap; align-items: center; }
         .tab-row-tools { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; }
-        .tab-row-tools .tab-container { flex: 1; align-items: center; }
+        .tab-container-main { display: inline-flex; gap: 4px; align-items: center; }
+        .tool-sep {
+            width: 1px; align-self: stretch; margin: 4px 5px;
+            background: #94a3b8; opacity: 0.75; flex-shrink: 0;
+        }
+        [data-theme="dark"] .tool-sep { background: #4b5563; }
+        .veraset-inline { display: inline-flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+        .veraset-inline-label {
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em;
+            text-transform: uppercase; color: #334155;
+            padding: 0 5px 0 3px; white-space: nowrap;
+        }
+        [data-theme="dark"] .veraset-inline-label { color: #94a3b8; }
+        .tab-container-tools .veraset-btn { padding: 6px 9px; font-size: 0.78rem; }
+
+        /* Küçük "İnternetsiz İndir" çipi: başlıkta yer kaplamaz, göze batmaz */
+        .tek-dosya-link {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 5px 9px; border-radius: var(--radius);
+            font-size: 0.72rem; font-weight: 500; line-height: 1.2;
+            background: transparent; color: var(--muted-foreground, #475569);
+            border: 1px solid var(--border); text-decoration: none; white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .tek-dosya-link:hover { background: var(--secondary); color: var(--foreground); }
+
+        /* Klavyeyle "İçeriğe geç" bağlantısı (erişilebilirlik) */
+        .skip-link {
+            position: absolute; left: -9999px; top: 0; z-index: 1000;
+            padding: 8px 14px; border-radius: var(--radius);
+            background: var(--primary); color: var(--primary-foreground);
+            font-size: 0.85rem; font-weight: 600; text-decoration: none;
+        }
+        .skip-link:focus { left: 8px; top: 8px; }
 
         /* Shadcn Segmented Control Tabs (High Contrast & Legible) */
         .tab-container {
@@ -916,6 +949,15 @@
                 gap: 4px;
                 margin-bottom: 16px;
             }
+            .tab-container-tools { align-items: stretch; }
+            .tab-container-main { display: flex; flex-direction: column; gap: 4px; }
+            .tab-container-tools .tool-sep { width: 100%; height: 1px; margin: 2px 0; align-self: auto; }
+            .veraset-inline { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 4px 4px; }
+            .veraset-inline-label { width: 100%; padding: 2px 6px 0; }
+            .veraset-inline .veraset-btn {
+                flex: 1 1 0; width: auto; min-height: 38px;
+                justify-content: center; padding: 8px 10px; font-size: 0.8rem;
+            }
             .tab-btn, .veraset-btn {
                 width: 100%;
                 text-align: left;
@@ -925,6 +967,8 @@
                 min-height: 40px;
                 border-radius: 6px;
             }
+            .tab-container-tools .veraset-btn { padding: 8px 10px; font-size: 0.8rem; justify-content: center; }
+            .tek-dosya-link { width: auto; min-height: 0; padding: 5px 8px; font-size: 0.7rem; }
             .card-panel {
                 padding: 16px 12px;
                 border-radius: 12px;
@@ -1627,6 +1671,8 @@
 </head>
 <body>
 
+<a class="skip-link no-print" href="#ana-icerik">İçeriğe geç</a>
+
 <!-- Authentic Shadcn Dot-Grid Background Layer -->
 <div class="shadcn-grid-bg no-print" aria-hidden="true"></div>
 
@@ -1659,6 +1705,8 @@
         </div>
     </header>
 
+    <main id="ana-icerik" tabindex="-1">
+
     <!-- SEKMELER: belge oluşturucular ve araçlar AYRI bölgelerde -->
     <div class="tab-row no-print">
         <div class="tab-group" id="tab-group-docs" role="group" aria-labelledby="tab-group-docs-label">
@@ -1687,21 +1735,22 @@
         <div class="tab-row-tools">
             <div class="tab-group tab-group-tools" id="tab-group-tools" role="group" aria-labelledby="tab-group-tools-label">
                 <div class="tab-group-label" id="tab-group-tools-label">Araçlar</div>
-                <div class="tab-container tab-container-tools no-print" role="tablist">
-                    <button class="tab-btn" id="tab-pdf-araclari" role="tab" aria-selected="false" onclick="switchTab('pdf-araclari')">
-                        <i class="fa-solid fa-wrench"></i> PDF Araçları
-                    </button>
-                </div>
-            </div>
-            <div class="tab-group" id="tab-group-veraset" role="group" aria-labelledby="tab-group-veraset-label">
-                <div class="tab-group-label" id="tab-group-veraset-label">Veraset İntikal Beyanname</div>
                 <div class="tab-container tab-container-tools no-print">
-                    <a class="veraset-btn" id="btn-veraset-indir" href="#" download="VERASET VE İNTİKAL BEYANNAMESİ - BOŞ.pdf" style="text-decoration: none;" title="Orijinal PDF'i kayıpsız indirir">
-                        <i class="fa-solid fa-download"></i> İndir
-                    </a>
-                    <button class="veraset-btn" id="btn-veraset-yazdir" type="button" onclick="verasetBeyannameYazdir()" title="A4 olarak yazdırır (yazıcı penceresinde Ölçek: %100 / Gerçek boyut seçin)">
-                        <i class="fa-solid fa-print"></i> Çıktı Al (A4)
-                    </button>
+                    <div class="tab-container-main" role="tablist">
+                        <button class="tab-btn" id="tab-pdf-araclari" role="tab" aria-selected="false" onclick="switchTab('pdf-araclari')">
+                            <i class="fa-solid fa-wrench"></i> PDF Araçları
+                        </button>
+                    </div>
+                    <span class="tool-sep" aria-hidden="true"></span>
+                    <div class="veraset-inline" id="tab-group-veraset" role="group" aria-labelledby="tab-group-veraset-label">
+                        <span class="veraset-inline-label" id="tab-group-veraset-label">Veraset İntikal Beyanname</span>
+                        <a class="veraset-btn" id="btn-veraset-indir" href="#" download="VERASET VE İNTİKAL BEYANNAMESİ - BOŞ.pdf" style="text-decoration: none;" title="Orijinal Veraset İntikal Beyannamesi boş formunu kayıpsız indirir">
+                            <i class="fa-solid fa-download" aria-hidden="true"></i> İndir
+                        </a>
+                        <button class="veraset-btn" id="btn-veraset-yazdir" type="button" onclick="verasetBeyannameYazdir()" title="Veraset İntikal Beyannamesi boş formunu A4 olarak yazdırır (yazıcı penceresinde Ölçek: %100 / Gerçek boyut seçin)">
+                            <i class="fa-solid fa-print" aria-hidden="true"></i> Çıktı Al (A4)
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1849,7 +1898,7 @@
                     <div class="form-section-head"><i class="fa-solid fa-list-check"></i> Özel Şartlar & Maddeler <span style="font-weight: 400; color: var(--muted-foreground); font-size: 0.8rem;">(İsteğe bağlı)</span></div>
                     <div id="kira-custom-clauses-list" style="margin-bottom: 12px;"></div>
                     <div style="display: flex; flex-direction: column; gap: 8px;">
-                        <textarea id="kira-new-clause" rows="2" placeholder="Örn: Evde evcil hayvan beslenemez veya boya rengi değiştirilemez..." style="width: 100%;"></textarea>
+                        <textarea id="kira-new-clause" rows="2" aria-label="Yeni özel madde metni" placeholder="Örn: Evde evcil hayvan beslenemez veya boya rengi değiştirilemez..." style="width: 100%;"></textarea>
                         <button class="btn btn-shadcn-outline" type="button" onclick="addCustomClause()" style="width: 100%; justify-content: center; min-height: 42px; font-weight: 600;"><i class="fa-solid fa-plus"></i> Özel Madde Ekle</button>
                     </div>
                 </div>
@@ -2368,6 +2417,7 @@
         </div>
 
     </div>
+    </main>
 </div>
 
 <script>
@@ -9290,6 +9340,42 @@ window.pdfLosslessOptimize = pdfLosslessOptimize;
             if (text) text.textContent = 'Karanlık Mod';
         }
     }
+
+    // Erişilebilirlik: görünür etiketi olan ama `for` bağı kurulmamış form
+    // alanlarına erişilebilir ad (aria-label) kazandırır. Etiketi olan alana
+    // dokunmaz; sonradan çizilen paneller (kaza, PDF) için de çalışır.
+    function formEtiketleriniBagla(kok) {
+        const alanlar = (kok || document).querySelectorAll(
+            'input:not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]), select, textarea'
+        );
+        alanlar.forEach((el) => {
+            if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby')) return;
+            if ((el.labels && el.labels.length) || el.closest('label')) return;
+            let metin = '';
+            const grup = el.closest('.form-group');
+            if (grup) {
+                const lbl = grup.querySelector(':scope > label');
+                if (lbl) metin = lbl.textContent;
+            }
+            if (!metin) {
+                let kardes = el.previousElementSibling;
+                while (kardes && !metin) {
+                    if (kardes.tagName === 'LABEL') metin = kardes.textContent;
+                    kardes = kardes.previousElementSibling;
+                }
+            }
+            if (!metin) return;
+            metin = metin.replace(/\s+/g, ' ').trim().replace(/\s*\*$/, '');
+            if (metin) el.setAttribute('aria-label', metin);
+        });
+    }
+    formEtiketleriniBagla();
+    let etiketZaman = false;
+    new MutationObserver(() => {
+        if (etiketZaman) return;
+        etiketZaman = true;
+        queueMicrotask(() => { etiketZaman = false; formEtiketleriniBagla(); });
+    }).observe(document.body, { childList: true, subtree: true });
 
     initTheme();
     fetchGlobalCount();

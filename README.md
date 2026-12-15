@@ -11,7 +11,29 @@ Avukatlar, hukuk büroları ve emlak profesyonelleri için geliştirilmiş, **%1
 - **Müteselsil Kefil Entegrasyonu**: Kefil eklendiğinde Yargıtay içtihatlarına uygun kefalet devamı ve müteselsil kefillik maddesi tek parçalı sola dayalı mizanpaj ile otomatik oluşturulur.
 - **Dinamik Depozito (Güvence Bedeli)**: Depozito alındığında veya alınmadığında mevzuata uygun yasal maddeler otomatik eklenir.
 - **Tahliye Taahhüdü Jeneratörü**: TBK m. 352/1 uyarınca antetsiz, doğrudan imzalatılabilir Tahliye Taahhüdü belgesi üretir.
+- **Kaza Tespit Tutanağı (SBM)**: Maddi hasarlı trafik kazası tespit tutanağını 12 bölümüyle canlı doldurur; tanık, ihlal tablosu, ilk darbe şeması, sürükle-bırak kroki ve yüksek hassasiyetli GPS konumu ekler. Tamamen boş, elle doldurulacak matbu formu da tek A4 sayfası olarak yazdırır.
 - **Tek Tıkla PDF / Yazdır**: Tarayıcının yerel yazdırma motoru (`Ctrl+P` / `Cmd+P`) ile doğrudan A4 formatında çıktı almanızı veya PDF olarak kaydetmenizi sağlar.
+
+### 🚗 Kaza Tespit Tutanağı (SBM)
+
+**Kaza Tutanağı** sekmesi, Sigorta Bilgi ve Gözetim Merkezi (SBM) maddi
+hasarlı trafik kazası tespit tutanağını tarayıcıda doldurmanızı sağlar:
+
+| Bölüm | İçerik |
+|---|---|
+| **1–3** | Kaza tarihi/saati, kaza yeri, görgü tanıkları |
+| **4–6** | Araç A / B sürücü, araç ve trafik sigortası bilgileri (TCKN, plaka, şasi ve poliçe vade doğrulaması) |
+| **7** | 15 maddelik ihlal tablosu (A/B kutuları) ve hız/fren bilgisi |
+| **8–9** | Yeşil kart bilgisi ve ilk darbe noktası şeması (araç tipine göre otomatik siluet) |
+| **10** | Çarpışma yeri ve anının krokisi: hazır şablonlar, sürükle-bırak araç/levha, serbest çizim |
+| **11–12** | Sürücü görüşleri (hızlı taslaklar) ve imza alanları |
+| **GPS** | Konum yalnızca **50 m veya daha iyi** hassasiyette eklenir; tek tıkla silinir, adres alanına dokunmaz |
+| **Boş Tutanak** | Form verisini koruyarak tamamen boş, elle doldurulacak matbu SBM formunu tek sayfa A4 basar |
+
+- Tüm doğrulamalar (TCKN, TR plaka, 17 haneli şasi, poliçe vadesi) çevrimdışı
+  hesaplanır; hiçbir veri dışarı gönderilmez.
+- Yazdırma çıktısı tek A4 sayfasını doldurur; dolu formda veriler, boş formda
+  noktalı el yazısı çizgileri yer alır.
 
 ### 🛠️ PDF Araçları Sekmesi
 
@@ -30,7 +52,7 @@ hiçbir sunucuya gönderilmez.
 | **TIFF → PDF** | CCITT G3/G4, JPEG, LZW, Deflate, PackBits ve sıkıştırmasız TIFF'leri dış kütüphane olmadan PDF'e çevirir; görünüm libtiff ile birebir |
 | **Fotoğraf (JPG/PNG) → PDF** | JPEG baytları olduğu gibi, PNG kayıpsız gömülür; EXIF yönü piksellere dokunmadan sayfaya uygulanır |
 | **EK-1 / EK-2 bölmeleri** | Seçili sayfaları ayrı bölmelere taşır; çıktıda her bölmenin ilk sayfasına "EK-n" damgası vurulur |
-| **Veraset İntikal Beyanname** | Boş beyanname formunu orijinal haliyle **kayıpsız indirir** ve A4 olarak yazdırır |
+| **Veraset İntikal Beyanname** | "Araçlar" kutusuna entegre kompakt eylem grubu; boş beyanname formunu orijinal haliyle **kayıpsız indirir** ve A4 olarak yazdırır |
 | **Geri Al** | Sayfa silme, sıralama ve döndürme adımları geri alınabilir (20 adım) |
 
 **Ölçülen küçülme** (9,8 MB'lık 5 sayfalık taranmış bir belge üzerinde):
@@ -70,11 +92,11 @@ yazılım (Node.js vb.) gerekmez**:
 
 ### 💾 Tek dosya olarak indir (internetsiz kullanım)
 
-Sitede (veya klasörde) üstte **"Bilgisayara İndir (İnternetsiz)"**
-düğmesine tıklayın: sitenin tamamını içeren **tek bir `tek-dosya.html`** dosyası
-(~6,4 MB) iner. Bu dosyaya çift tıklayarak her aracı — PDF oluşturup
+Sitede (veya klasörde) başlıktaki küçük **"İnternetsiz İndir"**
+bağlantısına tıklayın: sitenin tamamını içeren **tek bir `tek-dosya.html`** dosyası
+(~6,5 MB) iner. Bu dosyaya çift tıklayarak her aracı — PDF oluşturup
 düzenlemekten veraset beyannamesi indirmeye — **internetsiz** çalıştırabilirsiniz.
-Dosya kendi kendine yeterlidir: hiçbir kütüphane, yazı tipü veya belge dışarıdan
+Dosya kendi kendine yeterlidir: hiçbir kütüphane, yazı tipi veya belge dışarıdan
 yüklenmez; gizlilik davranışı (veri gönderilmemesi, CSP) aynıdır.
 
 Ayrıca geliştiriciler dosyayı kendileri üretebilir:

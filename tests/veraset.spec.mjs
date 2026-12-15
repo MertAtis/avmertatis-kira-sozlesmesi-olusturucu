@@ -1,5 +1,6 @@
-// Veraset İntikal Beyanname aracı: belge oluşturuculardan bağımsız üçüncü bir
-// araç grubu. Orijinal boş formu KAYIPSIZ indirir ve A4 olarak yazdırır.
+// Veraset İntikal Beyanname aracı: "Araçlar" kutusunun içine entegre edilmiş
+// kompakt bir eylem grubudur (ayrı, kocaman bir üst bölüm değildir). Orijinal
+// boş formu KAYIPSIZ indirir ve A4 olarak yazdırır.
 //
 // Regresyon koruması: bu gruptaki butonlar `.tab-btn` DEĞİL `.veraset-btn`
 // kullanır ve etiketleri "Yazdır" değildir. Mevcut testler `.tab-btn` ile
@@ -27,12 +28,15 @@ const maybeDownload = async (page, selector) => {
 };
 
 test.describe('Veraset İntikal Beyanname aracı', () => {
-    test('V1: grup görünür; butonlar .veraset-btn, .tab-btn değil', async ({ page }) => {
+    test('V1: grup Araçlar kutusuna entegre ve görünür; butonlar .veraset-btn, .tab-btn değil', async ({ page }) => {
         await page.goto(PAGE);
 
         await expect(page.locator('#tab-group-veraset')).toBeVisible();
-        await expect(page.locator('#tab-group-veraset .tab-group-label'))
+        await expect(page.locator('#tab-group-veraset .veraset-inline-label'))
             .toHaveText('Veraset İntikal Beyanname');
+        // Ayrı bir üst düzey kutu DEĞİL: Araçlar (PDF Araçları) kutusunun içinde.
+        await expect(page.locator('#tab-group-tools #tab-group-veraset')).toHaveCount(1);
+        await expect(page.locator('.tab-row-tools > .tab-group')).toHaveCount(1);
 
         const indir = page.locator('#btn-veraset-indir');
         const yazdir = page.locator('#btn-veraset-yazdir');

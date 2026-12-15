@@ -1,8 +1,53 @@
 # Durum — PDF Araçları (denetim + bağımsız inceleme)
 
-**Son güncelleme:** 16 Ekim 2026 (Tek-Dosya İndirme — CANLIDA)
-**Durum:** 🟢 **`npm test` 340/340 geçti.**
-**Canlı site:** `main`.
+**Son güncelleme:** 15 Aralık 2026 (Kaza Tutanağı + arayüz sadeleştirme + erişilebilirlik)
+**Durum:** 🟢 **`npm test` 355/355 geçti** (Chromium).
+**Canlı site:** `main` (15 Aralık 2026 turu yayında).
+
+## Arayüz sadeleştirme, erişilebilirlik ve doküman turu (15 Aralık 2026)
+
+- **Veraset İntikal Beyanname entegre edildi:** Ayrı, büyük üçüncü kutu kaldırıldı;
+  `#tab-group-veraset` artık "Araçlar" kutusunun (`#tab-group-tools`) içinde
+  kompakt bir satır (etiket + İndir + Çıktı Al). Butonlar `.veraset-btn` kalır
+  (`.tab-btn` değil). `V1` ve `Uİ3` yeni entegre yapıyı sabitler.
+- **"İnternetsiz İndir" küçültüldü:** Başlıktaki tam genişlikli büyük buton,
+  küçük `.tek-dosya-link` çipine dönüştü (~122×26 px masaüstü; mobilde 200 px
+  altı genişlik, 42 px altı yükseklik). `#btn-tek-dosya` id'si, indirme adı ve
+  tek-dosya davranışı aynıdır.
+- **Erişilebilirlik:** `<main id="ana-icerik">` landmark'ı + klavye
+  "İçeriğe geç" bağlantısı; `for` bağı olmayan görünür etiketli form alanlarına
+  otomatik `aria-label` (`formEtiketleriniBagla` + MutationObserver, dinamik
+  paneller dahil); `robots.txt` eklendi; başlık/açıklama Kaza Tutanağı'nı içerecek
+  şekilde güncellendi.
+  **Lighthouse:** Accessibility **100**, Best Practices **100** (file:// altında
+  SEO 80: tarayıcı dışından robots.txt çekilemiyor; `robots.txt` depoda mevcut).
+- **Doküman:** README'ye Kaza Tespit Tutanağı bölümü eklendi; tek dosya boyutu
+  (~6,5 MB) ve yazım hataları düzeltildi. DURUM.md bu turla güncellendi.
+- **Testler:** yeni `Uİ6` (main landmark, etiketler, kompakt çip) ve `Uİ7`
+  (robots.txt); `V1`/`Uİ3` entegre yapıya göre güncellendi.
+  `npm run tek-dosya` yeniden üretildi (T0 tazelik testi yeşil).
+
+## Kaza Tespit Tutanağı (SBM) — Aralık 2026 (`d2ae12d`…`7728bfb`)
+
+Üçüncü belge sekmesi olarak tamamen çevrimdışı SBM maddi hasarlı kaza tespit
+tutanağı oluşturucu eklendi (`kaza-tutanagi.js`, `index.html`):
+
+- **12 bölümlü canlı form:** tarih/saat, kaza yeri, tanıklar, araç A/B sürücü —
+  araç — trafik sigortası bilgileri, 15 maddelik ihlal tablosu, hız/fren, yeşil
+  kart, ilk darbe şeması, kroki, sürücü görüşleri ve imza.
+- **Doğrulamalar (çevrimdışı):** TCKN, TR plaka, 17 haneli şasi, poliçe vade
+  kontrolü; polis çağırma zorunluluğu uyarı kilidi.
+- **Kroki:** şablonlar, sürükle-bırak araç/levha, serbest çizim; araç tipi
+  seçimi (araba/van/motosiklet/kamyonet/traktör) hem ilk darbe şemasına hem
+  kroki siluetine yansır.
+- **GPS:** yalnızca **≤50 m** hassasiyet kabul edilir, kaba konum yedeği yoktur;
+  tek tıkla silinir, adres alanını etkilemez.
+- **Boş tutanak:** "Boş Tutanak Yazdır" form verisini koruyarak elle doldurulacak
+  tam boş SBM formunu tek sayfa A4 basar (noktalı yazım çizgileri, krokisiz
+  grid, ilk darbe şeması).
+- **Testler:** `tests/kaza-tutanagi.spec.mjs` K1–K8 (canlı doldurma, doğrulama
+  uyarıları, kroki/siluet, mobil taşma, sekme geçişi, boş form, tek sayfa A4
+  doldurma oranı ≥%85, GPS hassasiyeti).
 
 ## CI: WebKit/Linux tuhaflıkları (16 Ekim 2026) — düzeltildi (`d92cf16`)
 
@@ -165,8 +210,8 @@ Bilinen ve bilinçli: A4 modunda form alanları düzleşir (etkileşim gider), b
 
 ## Açık kalan noktalar
 
-- CI: Chromium ve WebKit/iPhone matrisi (`.github/workflows/test.yml`). Firefox desteği kodda var (`PW_FIREFOX=1`) ama CI'da yok.
-- Testler üretilmiş örnek PDF'lerle; gerçek UYAP çıktıları / taranmış evrakla denenmedi.
+- CI: Chromium ve WebKit/iPhone matrisi (`.github/workflows/test.yml`). Firefox desteği kodda var (`PW_FIREFOX=1`), CI'da yok; yerel Firefox koşusu tam yeşil değil (Chromium'a özgü `page.pdf`, indirme olayı ve `file://` + pdf.js worker farkları).
+- Testler üretilmiş örnek PDF'lerle; gerçek UYAP çıktıları / taranmış evrakla ve gerçek iPhone ile elle denenmedi.
 
 ## Altyapı sertleştirmesi (bu tur)
 
@@ -307,7 +352,7 @@ Tam liste aşağıdaki tabloda.
 
 ```bash
 cd kira-sozlesmesi-olusturucu
-npm test        # 123/123 yeşil
+npm test        # 355/355 yeşil (Chromium)
 ```
 
 Kalan tek adım: **push + canlı smoke testi.**
@@ -316,7 +361,8 @@ Kalan tek adım: **push + canlı smoke testi.**
 git push origin main
 ```
 
-Tarayıcıda aç → 6 sekme görünmeli → PDF Araçları → 2 dosya yükle → küçük resimler →
+Tarayıcıda aç → 7 sekme görünmeli → Araçlar kutusunda PDF Araçları + Veraset
+yan yana olmalı → PDF Araçları → 2 dosya yükle → küçük resimler →
 sayfa sil/döndür → sıkıştırmayı aç → indir → konsol hatası olmamalı.
 Ayrıca kayıp mod onayı: 5 kez "Oluştur" → tek onay → **tek** indirme.
 
